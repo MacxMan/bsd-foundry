@@ -28,7 +28,7 @@ jobs:
             const fs = require("fs");
             const lines = fs.readFileSync("obligations.lean", "utf8").split("\n");
             let inC = 0, bad = [];
-            const forb = /\b(axiom|opaque|sorry|admit|unsafe|rcases|obtain|ring|linarith|nlinarith|norm_num|field_simp|aesop|push_neg)\b/;
+            const forb = /\b(axiom|opaque|sorry|admit|unsafe|rcases|obtain|ring|linarith|nlinarith|norm_num|field_simp|aesop|push_neg|native_decide)\b/;
             lines.forEach((raw, idx) => {
               let code = "";
               for (let j = 0; j < raw.length; j++) {
@@ -47,7 +47,7 @@ jobs:
             console.log("LEAN_PURE_CORE_AUDIT_OK");
           '
 
-      - name: Run unit tests, 29-campaign deterministic verification suite, and OPSEC audit
+      - name: Run unit tests, 30-campaign deterministic verification suite, and OPSEC audit
         run: npm test
 
       - name: Verify canonical RECEIPT.json SHA-256 matches live run
@@ -61,7 +61,7 @@ jobs:
             if (before.canonicalPayloadSha256 !== after.canonicalPayloadSha256) {
               throw new Error("Canonical SHA-256 drift detected between committed RECEIPT.json and live run");
             }
-            if (after.verdict !== "VERIFIED_29_OF_29" || after.privacyGate !== "PRIVACY_CLEAN") {
+            if (after.verdict !== "VERIFIED_30_OF_30" || after.privacyGate !== "PRIVACY_CLEAN") {
               throw new Error("Verification or OPSEC gate failed");
             }
             console.log("CI RECEIPT MATCH:", after.canonicalPayloadSha256);

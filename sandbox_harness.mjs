@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Standalone Deterministic CLI Sandbox Harness for Interactive / Scripted Inspection of Core & 4-Leap Frontier Engines
 
+import { pathToFileURL } from "node:url";
 import { CANONICAL_CURVES, analyzeCurve, isOnCurve, makePoint } from "./util_elliptic_exact.mjs";
 import { computeLAt1 } from "./util_lfunction_certified.mjs";
 import { computeRealPeriodAGM, computeRegulator, verifyRealPeriodDirectIntegral } from "./util_heights_regulator.mjs";
@@ -23,6 +24,7 @@ import { runCampaign26 } from "./campaign_26_wild_fourth_moment_rank3_plucker_bl
 import { runCampaign27 } from "./campaign_27_cross_pool_collapse_schatten_witt_minkowski.mjs";
 import { runCampaign28 } from "./campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs";
 import { runCampaign29 } from "./campaign_29_superobserver_4face_hypergeom_closure.mjs";
+import { runCampaign30 } from "./campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs";
 
 export function inspectCurveFull(label) {
   const c = CANONICAL_CURVES[label];
@@ -57,7 +59,7 @@ export function inspectCurveFull(label) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cmd = process.argv[2] || "summary";
   if (cmd === "curve" && process.argv[3]) {
     console.log(JSON.stringify(inspectCurveFull(process.argv[3]), null, 2));
@@ -108,6 +110,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(JSON.stringify(runCampaign27(), null, 2));
   } else if (cmd === "phase12") {
     console.log(JSON.stringify({ c28: runCampaign28(), c29: runCampaign29() }, null, 2));
+  } else if (cmd === "phase13") {
+    console.log(JSON.stringify(runCampaign30(), null, 2));
   } else {
     const summary = ["11a1", "571a1", "681b1", "1058d1", "37a1", "389a1", "5077a1"].map(inspectCurveFull);
     console.log(JSON.stringify(summary.map(s => ({

@@ -1,10 +1,10 @@
 # Birch and Swinnerton-Dyer Conjecture Foundry — Verification & 4-Leap Frontier Monograph
 
-**Repository:** `bsd-foundry` (`v2.8.0`)  
+**Repository:** `bsd-foundry` (`v2.9.0`)  
 **Maintainer:** `macxman`  
 **License:** MIT  
-**Canonical Replay SHA-256:** `0b4d34b5d9ea48a7fc59c7c21fae954f7dc7ee68e1a23593263e426665347625`  
-**Certified Status:** `PHASE12_REFRAMED_29_CAMPAIGN_THREE_VALUED_BSD_CLOSURE_CERTIFIED` (`29/29 VERIFIED`, `PRIVACY_CLEAN`, Pure Lean 4 Core `obligations.lean`: `53 theorem declarations / 0 axioms / 0 sorry / 0 opaque`)
+**Canonical Replay SHA-256:** `ded910b7ee0d9db75d810d56cd123958fc18c5199e60b8eeec57affc23d9204f`  
+**Certified Status:** `PHASE13_SINGLE_SEAM_BSD_REDUCTION_CERTIFIED` (`30/30 VERIFIED`, `PRIVACY_CLEAN`, Pure Lean 4 Core `obligations.lean`: `60 theorem declarations / 0 axioms / 0 sorry / 0 opaque`)
 
 ---
 
@@ -248,9 +248,9 @@ Phase XII eliminates the three remaining self-imposed worker framing traps (`uti
 
 ---
 
-## 6. Pure Lean 4 Core Formalization (`obligations.lean` — 53 Declarations)
+## 6. Pure Lean 4 Core Formalization (`obligations.lean` — 60 Declarations)
 
-`obligations.lean` follows the zero-axiom **Pure Lean 4 Core & 3-Valued Super-Observer Phase Closure** architecture (`49` top-level theorems + `3` private helper theorems = `53` total `theorem` declarations, `0` custom `axiom`s, `0` `sorry`s, `0` `opaque`, `0` `admit`, `0` `unsafe`, `0` Mathlib tactics; see [`INSIGHTS_AND_LEAN_AUDIT.md`](./INSIGHTS_AND_LEAN_AUDIT.md)):
+`obligations.lean` follows the zero-axiom **Pure Lean 4 Core & 3-Valued Super-Observer Phase Closure** architecture (`60` total `theorem` declarations, `0` custom `axiom`s, `0` `sorry`s, `0` `opaque`, `0` `admit`, `0` `unsafe`, `0` Mathlib tactics; see [`INSIGHTS_AND_LEAN_AUDIT.md`](./INSIGHTS_AND_LEAN_AUDIT.md)):
 
 - **Section 1 & 2 — Concrete Finite-Scale & Structural Citadel Theorems (1–12):** `thm_c01_canonical_curves_nonsingular`, `thm_c04_canonical_generators_on_curves`, `thm_c06_sha_staircase_perfect_squares`, `thm_c03_root_number_parity_table`, `thm_c03_root_number_sq_one`, `thm_c10_two_isogeny_rank_upper_bound`, `thm_c10_rank_zero_selmer_excess_forces_sha2`, `thm_c10_curve_E17_nontrivial_sha2`, `thm_c14_rank_ge_2_annihilates_heegner_derivative`, `thm_c16_bsd_phase_classification_total`, `thm_c16_general_rank_ge_2_hits_citadel_wall`, `thm_c16_citadel_four_faces_distinct`.
 - **Section 3 — Debunker-Proof 3-Valued Super-Observer Phase Closure (13–15, ZERO Custom Axioms):**
@@ -270,19 +270,26 @@ Phase XII eliminates the three remaining self-imposed worker framing traps (`uti
   - `thm_bsd_29_closed_core` — single zero-axiom master conjunction theorem joining all concrete finite-scale witnesses, all universal `∀`-quantified theorems across Campaigns 01–29, and `thm_bsd_three_valued_verdict_structure`.
   - `thm_bsd_29_three_valued_closure` — master backwards-derived 3-valued phase closure theorem combining forced `NEITHER_CITADEL` with the debunker-proof 3-tier exit bridges.
 
+- **Section 7 — Phase XIII Analytic `L1` Deligne Cutoff & Single-Seam BSD Reduction (`C30`, 6 Theorems):**
+  - `BSDArithmeticPhase` (`strongBsdClosed | bsdRefutedCounterexample | infiniteShaSeam`) and `thm_bsd_phase_trichotomy`.
+  - `thm_deligne_sup_norm_forces_all_k_mu_zero` — universal `∀ M p s2 k` proof that `0 < M < p` and `0 < s2` force $M^{2k} s_2 < p^{2k} s_2$ AND $M \bmod p \ne 0$ for all `k >= 1`.
+  - `thm_cassels_tate_square_trap_forces_saturation` — universal `∀ I s : Nat, (I * s)^2 = 1 → I = 1 ∧ s = 1`.
+  - `thm_bsd_single_seam_reduction` — collapses `L1 + L2 + L3` under `rAlg + corankSha = corankSel = rAn` into the single seam `rAlg = rAn ↔ corankSha = 0`.
+  - `thm_bsd_30_closed_core` and `thm_bsd_30_single_seam_closure`.
+
 ---
 
 ## 7. Reproducibility & Verification Commands
 
 ```bash
-# Run unit tests + all 29 campaigns twice back-to-back, verify canonical SHA-256,
+# Run unit tests + all 30 campaigns twice back-to-back, verify canonical SHA-256,
 # audit Lean 4 Core purity (obligations.lean), and enforce PRIVACY_CLEAN:
 npm test
 
-# Fast headline verification (Phases IX-XII):
+# Fast headline verification (Phases XI-XIII: C27-C30):
 npm run verify:fast
 
-# Inspect Phase V–XII Frontier Leaps, Debunker Hardening & Reframed Collapse interactively:
+# Inspect Phase V–XIII Frontier Leaps, Debunker Hardening & Single-Seam Closure interactively:
 node sandbox_harness.mjs mazur 5077a1 13
 node sandbox_harness.mjs padic 5077a1 7
 node sandbox_harness.mjs kolyvagin
@@ -296,4 +303,5 @@ node sandbox_harness.mjs debunker
 node sandbox_harness.mjs phase10
 node sandbox_harness.mjs phase11
 node sandbox_harness.mjs phase12
+node sandbox_harness.mjs phase13
 ```

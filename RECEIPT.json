@@ -446,13 +446,32 @@
         "upstreamCampaignsVerified": 28
       },
       "status": "VERIFIED"
+    },
+    {
+      "campaign": "30_analytic_l1_cutoff_and_single_seam_bsd_closure",
+      "metrics": {
+        "allSingleSeamBalanced": 1,
+        "analyticDominationHoldsAll": 1,
+        "coprimeAllVpZero": 1,
+        "coprimePairsCount": 39,
+        "coprimeSupNormCollapsePct": 74.36,
+        "coprimeSupNormCollapsedCount": 29,
+        "impliedAsymptoticP0": 580,
+        "maxCDeligneCoprime": 3.784579,
+        "maxRhoInfCoprime": 2.692308,
+        "squareTrapCount": 10,
+        "torsionDivisibleNegControlCount": 1,
+        "totalOrdinaryPairs": 40,
+        "unitSaturationForcedCount": 7
+      },
+      "status": "VERIFIED"
     }
   ],
-  "campaignsTotal": 29,
-  "campaignsVerified": 29,
-  "canonicalPayloadSha256": "0b4d34b5d9ea48a7fc59c7c21fae954f7dc7ee68e1a23593263e426665347625",
+  "campaignsTotal": 30,
+  "campaignsVerified": 30,
+  "canonicalPayloadSha256": "ded910b7ee0d9db75d810d56cd123958fc18c5199e60b8eeec57affc23d9204f",
   "deterministicReplayMatch": true,
-  "epistemicClosure": "PHASE12_REFRAMED_29_CAMPAIGN_THREE_VALUED_BSD_CLOSURE_CERTIFIED",
+  "epistemicClosure": "PHASE13_SINGLE_SEAM_BSD_REDUCTION_CERTIFIED",
   "foundry": "bsd-foundry",
   "leanCoreAudit": {
     "clean": true,
@@ -463,10 +482,10 @@
     "hasThreeValuedClosure": true,
     "mathlibImports": 0,
     "present": true,
-    "sha256": "91f52bb639594fa9b5b60de05ed79be9fab1107749a6f5f73fbd11bde70f293f",
-    "theoremCount": 53
+    "sha256": "217a3c1beffb9dd4156a95ac205a505e29ef9318bafad1d44176103beb151140",
+    "theoremCount": 60
   },
   "maintainer": "macxman",
   "privacyGate": "PRIVACY_CLEAN",
-  "verdict": "VERIFIED_29_OF_29"
+  "verdict": "VERIFIED_30_OF_30"
 }
