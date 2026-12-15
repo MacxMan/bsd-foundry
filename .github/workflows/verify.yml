@@ -1,0 +1,68 @@
+name: BSD Verification Foundry CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Audit pure Lean 4 Core invariants (0 axioms, 0 sorry, 0 Mathlib)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const lines = fs.readFileSync("obligations.lean", "utf8").split("\n");
+            let inC = 0, bad = [];
+            const forb = /\b(axiom|opaque|sorry|admit|unsafe|rcases|obtain|ring|linarith|nlinarith|norm_num|field_simp|aesop|push_neg)\b/;
+            lines.forEach((raw, idx) => {
+              let code = "";
+              for (let j = 0; j < raw.length; j++) {
+                if (inC === 0 && raw[j] === "-" && raw[j + 1] === "-") break;
+                if (raw[j] === "/" && raw[j + 1] === "-") { inC++; j++; continue; }
+                if (raw[j] === "-" && raw[j + 1] === "/") { inC--; j++; continue; }
+                if (inC === 0) code += raw[j];
+              }
+              const m = code.match(forb);
+              if (m) bad.push({ line: idx + 1, hit: m[1] });
+            });
+            if (inC !== 0 || bad.length > 0) {
+              console.error("LEAN_AUDIT_FAILED", { commentBalance: inC, bad });
+              process.exit(1);
+            }
+            console.log("LEAN_PURE_CORE_AUDIT_OK");
+          '
+
+      - name: Run unit tests, 29-campaign deterministic verification suite, and OPSEC audit
+        run: npm test
+
+      - name: Verify canonical RECEIPT.json SHA-256 matches live run
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const { execFileSync } = require("node:child_process");
+            const before = JSON.parse(fs.readFileSync("RECEIPT.json", "utf8"));
+            execFileSync("node", ["verify_runner.mjs", "--write-receipt", "--quiet"]);
+            const after = JSON.parse(fs.readFileSync("RECEIPT.json", "utf8"));
+            if (before.canonicalPayloadSha256 !== after.canonicalPayloadSha256) {
+              throw new Error("Canonical SHA-256 drift detected between committed RECEIPT.json and live run");
+            }
+            if (after.verdict !== "VERIFIED_29_OF_29" || after.privacyGate !== "PRIVACY_CLEAN") {
+              throw new Error("Verification or OPSEC gate failed");
+            }
+            console.log("CI RECEIPT MATCH:", after.canonicalPayloadSha256);
+          '

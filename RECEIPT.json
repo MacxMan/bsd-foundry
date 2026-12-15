@@ -1,0 +1,472 @@
+{
+  "campaignStatuses": [
+    {
+      "campaign": "01_weierstrass_nagell_lutz_torsion",
+      "metrics": {
+        "curvesVerified": 13,
+        "groupLaw5077a1": {
+          "assocOk": true,
+          "commOk": true,
+          "distribOk": true
+        },
+        "mazurExtraVerified": 2,
+        "totalCurves": 13
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "02_tate_algorithm_conductor_tamagawa",
+      "metrics": {
+        "canonicalConductorsExact": 22,
+        "distinctKodairaTypesObserved": [
+          "I1",
+          "I10",
+          "I2",
+          "I3",
+          "I4",
+          "I5",
+          "I6",
+          "I7",
+          "II",
+          "II*",
+          "III",
+          "IV",
+          "IV*"
+        ],
+        "extraAdditiveExact": 3,
+        "totalCanonical": 22
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "03_modular_lfunction_parity",
+      "metrics": {
+        "curvesVerified": 22,
+        "maxAtkinLehnerModularityErr": 6.495e-12,
+        "maxIkSeriesQuadratureOverlapErr": 9.441e-16,
+        "ranksCovered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "totalCurves": 22
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "04_agm_periods_canonical_heights",
+      "metrics": {
+        "heightSuitesVerified": 8,
+        "maxPeriodRelErr": 1.996e-13,
+        "maxQuadraticAxiomErr": 6.42e-14,
+        "maxTorsionHeight": 8.882e-16,
+        "periodsVerified": 22
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "05_strong_bsd_rank0_trivial_sha",
+      "metrics": {
+        "epistemicTier": "EXACT_RANK01_COLLAPSE",
+        "maxStrongBsdErr": 6.661e-16,
+        "totalCount": 5,
+        "verifiedCount": 5
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "06_strong_bsd_rank0_nontrivial_sha",
+      "metrics": {
+        "casselsTateSquarenessAllVerified": true,
+        "maxAbsErr": 3.553e-15,
+        "shaSquareOrdersObserved": [
+          4,
+          9,
+          25
+        ],
+        "totalCount": 5,
+        "verifiedCount": 5
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "07_strong_bsd_rank1_atlas",
+      "metrics": {
+        "epistemicTier": "EXACT_RANK01_COLLAPSE",
+        "maxStrongBsdErr": 1.172e-13,
+        "totalCount": 8,
+        "verifiedCount": 8
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "08_strong_bsd_rank2_rank3",
+      "metrics": {
+        "caveat": "Finite-scale exact verification of specific curves does not establish general Rank >= 2 BSD (Gross-Zagier-Kolyvagin Euler system collapses at r >= 2).",
+        "epistemicTier": "HIGHER_RANK_WITNESS",
+        "maxStrongBsdErr": 9.548e-15,
+        "rank2Count": 4,
+        "rank3Count": 1,
+        "totalCount": 5,
+        "verifiedCount": 5
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "09_gross_zagier_heegner_points",
+      "metrics": {
+        "curve": "37a1",
+        "discriminantsVerified": 4,
+        "exactGeneratorRecoveredAtDMinus7": true,
+        "generatorHeight": 0.05111140824,
+        "maxCoordinateRecognitionErr": 2.554e-15
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "10_two_isogeny_selmer_sha2",
+      "metrics": {
+        "curvesVerified": 5,
+        "liveHasseCounterexamplesOnE17": [
+          17,
+          2,
+          34
+        ],
+        "totalCurves": 5
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "11_sato_tate_cm_equidistribution",
+      "metrics": {
+        "cmTargetM4": 0.1875,
+        "cmTargetSupersingularAtom": 0.5,
+        "curvesVerified": 5,
+        "nonCMTargetCatalanM4": 0.125,
+        "totalHasseViolations": 0
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "12_tunnell_congruent_zagier157",
+      "metrics": {
+        "knownTableAgreement": "98/98",
+        "mod567AllPredictedByTunnell": true,
+        "mod567ParityCount": 52,
+        "rank2EvenParityCongruentFound": [
+          34,
+          41,
+          65,
+          137,
+          138,
+          145,
+          154
+        ],
+        "squarefreeCheckedUpTo160": 98,
+        "tunnellCongruentCount": 59
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "13_quadratic_twists_murmurations",
+      "metrics": {
+        "maxTwistModularityErr": 1.493e-11,
+        "murmurationMeanDiff": 0.084362,
+        "murmurationSignChanges": 20,
+        "rank2TwistAtDMinus47": true,
+        "rankCounts": {
+          "0": 6,
+          "1": 10,
+          "2": 1
+        },
+        "twistsAnalyzed": 17
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "14_heegner_rank2_annihilation_wall",
+      "metrics": {
+        "allHeegnerPointsAnnihilatedToIdentity": true,
+        "curve": "389a1",
+        "discriminantsTested": 2,
+        "maxDistToPeriodLattice": 1.816e-14,
+        "mechanism": "For rank(E) >= 2, L(E,1) = L'(E,1) = 0 forces L'(E_K,1) = L'(E,1)L(E^D,1) + L(E,1)L'(E^D,1) = 0; by Gross-Zagier h_hat(y_K) = 0, so y_K collapses to torsion (O_inf) and Kolyvagin's Euler system yields zero rank bound."
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "15_kill_first_obstruction_ledger",
+      "metrics": {
+        "targetsKilled": 6,
+        "totalTargets": 6
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "16_three_valued_bsd_closure",
+      "metrics": {
+        "citadelWallFacesFormalized": 4,
+        "falseBinaryMillenniumClaimPrevented": true,
+        "killFirstTargetsKilled": 6,
+        "upstreamCampaignsVerified": 15,
+        "upstreamTotal": 15
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "17_leap1_mazur_tate_iwasawa_lambda",
+      "metrics": {
+        "extraZeroKillFirstWitness446d1": true,
+        "katoPinchesAchieved": 6,
+        "maxSymbolIntErr": 1.04e-13,
+        "mazurTateTargetsVerified": 7,
+        "rank2NonZeroInI2ModI3_389a1": true,
+        "rank3KatoPinchOn5077a1": true,
+        "rank3NonZeroInI3ModI4_5077a1": true
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "18_leap2_kolyvagin_ringclass_breakout",
+      "metrics": {
+        "baseHeegnerPointStatus": "ANNIHILATED_TO_IDENTITY",
+        "cocycleIdentityErr": 1.831e-15,
+        "curve": "389a1",
+        "eulerSystemTraceErr": 9.956e-15,
+        "kolyvaginDerivativeDistToLattice": 0.772466,
+        "kolyvaginPrimeTested": 5,
+        "kolyvaginPrimesFoundUpTo150": 6,
+        "modPrimeP": 3,
+        "nonzeroRingClassHeegnerPoints": "6/6",
+        "pTimesDerivativeDistToLattice": 0.408843,
+        "ribetLevelRaisingPrimesFoundUpTo150": 31,
+        "ringClassDegree": 6
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "19_leap3_darmon_rotger_diagonal_cycles",
+      "metrics": {
+        "allTwistsModular": true,
+        "baseCurve": "389a1",
+        "baseRank": 2,
+        "imaginaryQuadraticGenusNonVanishing": 2,
+        "realQuadraticGenusNonVanishing": 2,
+        "staticTrivialProjectionKilledAll": true
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "20_leap4_shtuka_proxy_and_spine_collapse",
+      "metrics": {
+        "collapsedSpine": "DERIVED_PADIC_REGULATOR_AND_KOLYVAGIN_SPINE",
+        "curvesVerified": 7,
+        "legsCovered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "maxMellinGramRelErr": 9.59e-15,
+        "minimalSufficientTargetCount": 2,
+        "totalCurves": 7
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "21_frontier_kill_first_and_closure",
+      "metrics": {
+        "baseCampaignsVerified": 16,
+        "collapsedSpine": "DERIVED_PADIC_REGULATOR_AND_KOLYVAGIN_SPINE",
+        "frontierKillsVerified": 4,
+        "frontierLeapsVerified": 4,
+        "liveHigherRankKatoPinchCertificates": 6,
+        "liveRank2KolyvaginBreakoutVerified389a1": true,
+        "rank3KatoPinchVerified5077a1": true,
+        "totalFrontierKills": 4
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "22_euler_hypercube_single_target_collapse",
+      "metrics": {
+        "bsgsCrossCheckMismatches": 0,
+        "collapsedClosureTargetCount": 1,
+        "dworkUnitRootsExact": 4,
+        "frontierKill5MatrixDetExplained": true,
+        "gaussDworkPeriodRelErr": 6.775e-16,
+        "hypercubesVerified": 5,
+        "maxHypercubeAlgErr": 2.094e-9,
+        "previousClosureTargetCount": 2,
+        "rank2TopFaceNonZero389a1": true,
+        "rank2TopFaceNonZero433a1": true,
+        "rank3TopFace5077a1SignedQuot": -29,
+        "rank3TopFaceNonZero5077a1": true,
+        "ranksCovered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "singleCollapsedTarget": "KURIHARA_TOP_EULER_FACE_NON_VANISHING"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "23_tunnels_kill_first_and_twin_survivors",
+      "metrics": {
+        "finalPinnedConjecture": "GREENBERG_MU_ZERO_PLUS_MODULAR_SYMBOL_KURIHARA_TRANSFER",
+        "irreducibleS3Ladder389Pass": true,
+        "irreducibleS3Ladder5077Pass": true,
+        "nonTwistCongruence37a1_37b1_ZeroMismatches": true,
+        "rank2_389a1_NonSingRate": 0.8095,
+        "rank2_433a1_NonSingRate": 0.6797,
+        "rank3_5077a1_ExactTriplePredictions3Of3": true,
+        "rank3_5077a1_NonSingRate": 0.5247,
+        "shaIwasawa1058d1LambdaMatchesOrd5": true,
+        "tunnelKill1PositivityKilled": true,
+        "tunnelKill2MuPositive11a2Killed": true,
+        "tunnelsEvaluated": 4,
+        "tunnelsKilled": 2,
+        "tunnelsSurviving": 2
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "24_tame_variance_pigeonhole_and_quadratic_plucker_reciprocity",
+      "metrics": {
+        "cayleyMenger389a1Mod5Zero": true,
+        "cayleyMenger433a1Mod3Zero": true,
+        "linearPluckerKilledOn433a1Mod3": true,
+        "maxMod5Err": 0.006861,
+        "muEscape11a2AtP7AndP13": true,
+        "nonTrivialMod5CrossRatio1Hit4": true,
+        "nonTrivialMod5CrossRatio2Hit4": true,
+        "reciprocity389a1Mod5_6Of6": true,
+        "reciprocity433a1Mod3_6Of6": true,
+        "tameVariancePigeonholeAllRanksPass": true
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "25_debunker_hardening_sha_impersonation_gram",
+      "metrics": {
+        "genuineFullBSDBridges": 3,
+        "gramCauchyBinetAllExactOverZ": true,
+        "phase9Kill1Curve": "571a1",
+        "phase9Kill1ExactSel2Matches": 6,
+        "phase9Kill1MaxMod2Err": 1.394e-7,
+        "phase9Kill1Mod3EscapeDelta0": 1,
+        "phase9Kill1Mod3EscapeErr": 4.441e-16,
+        "phase9Kill1NonZero2Faces": 2,
+        "phase9Kill1Rank": 0,
+        "phase9Kill1Sha": 4,
+        "rank3GramDetZ": 64,
+        "selfImposedBlockersEliminated": 3
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "26_wild_fourth_moment_rank3_plucker_blind_recovery",
+      "metrics": {
+        "beatsLInf389a1P19MaxBucket": 20,
+        "beatsLInf389a1P19Ratio": 0.5065,
+        "negControl11a1P5Ratio": 1,
+        "negControl571a1_BlindRecoveredRank": 0,
+        "posEscape11a1P17Ratio": 0.4992,
+        "rank2_389a1_2FacesMatched": "6/6",
+        "rank2_389a1_BlindRecoveredRank": 2,
+        "rank3_5077a1_3FacesMatched": "10/10",
+        "rank3_5077a1_BlindRecoveredRank": 3,
+        "rank3_5077a1_MaxErr": 0.00001065,
+        "rank3_5077a1_UnseenFacesPredicted": "3/3",
+        "wildFourthMomentCertifiedMuZero": 19,
+        "wildFourthMomentTested": 20
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "27_cross_pool_collapse_schatten_witt_minkowski",
+      "metrics": {
+        "l1BeatsLInf389a1P19_R4Hi": 0.506503,
+        "l1BeatsLInf389a1P19_R6Hi": 0.406629,
+        "l1MaxParsevalRelErr": 1.52e-14,
+        "l1NegControl11a1P5_R6Hi": 1,
+        "l1Schatten6thIntervalCertified": 19,
+        "l1Schatten6thTested": 20,
+        "l2AllMazurAdmissible": true,
+        "l2AllWittFVExact": true,
+        "l2OrdinaryCount": 17,
+        "l2Rank3CauchyBinetAndCramer3Exact": true,
+        "l2SupersingularCount": 3,
+        "l2WittFarguesFontaineTested": 20,
+        "l3MinkowskiBootstrappedCurves": 5,
+        "l3MinkowskiTotalCurves": 5,
+        "l3Rank2Bootstrapped": 4,
+        "l3Rank3Bootstrapped": 1
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "28_reframed_allk_multiprime_sha_and_lll_collapse",
+      "metrics": {
+        "l1AllKCertified": 19,
+        "l1AllKTested": 20,
+        "l1MonotoneTightened": 19,
+        "l1_11a1_p5_R8Hi": 1,
+        "l1_11a1_p5_vpSublattice": 1,
+        "l1_389a1_p19_R4Hi": 0.506503,
+        "l1_389a1_p19_R6Hi": 0.406629,
+        "l1_389a1_p19_R8Hi": 0.404211,
+        "l2HigherRankPositivesPreserved": 2,
+        "l2ShaImpostorsKilled": 3,
+        "l3LllBasesCertified": 5,
+        "l3MaxOrthogonalityDefect": 1.103414,
+        "l3MaxRegulatorRelErr": 1.82e-16,
+        "l3ShaStaircaseVerified": 3
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "29_superobserver_4face_hypergeom_closure",
+      "metrics": {
+        "bsd4FaceJointResidual": 0.009961,
+        "bsd4FaceOverlap": 0.7862,
+        "bsdRankCompressionRatio": 0.5,
+        "killFirstCutsTotal": 16,
+        "l1CertifiedPairs": 19,
+        "l2ShaImpostorsKilled": 3,
+        "l3LllBasesCertified": 5,
+        "l3ShaStaircaseVerified": 3,
+        "null4FaceJointResidual": 0.413619,
+        "null4FaceOverlap": 0.4069,
+        "nullRankCompressionRatio": 0.75,
+        "orderCommutatorGapABvsBA": 1,
+        "upstreamCampaignsVerified": 28
+      },
+      "status": "VERIFIED"
+    }
+  ],
+  "campaignsTotal": 29,
+  "campaignsVerified": 29,
+  "canonicalPayloadSha256": "0b4d34b5d9ea48a7fc59c7c21fae954f7dc7ee68e1a23593263e426665347625",
+  "deterministicReplayMatch": true,
+  "epistemicClosure": "PHASE12_REFRAMED_29_CAMPAIGN_THREE_VALUED_BSD_CLOSURE_CERTIFIED",
+  "foundry": "bsd-foundry",
+  "leanCoreAudit": {
+    "clean": true,
+    "commentBalance": 0,
+    "file": "obligations.lean",
+    "forbiddenHits": 0,
+    "hasClosedCore": true,
+    "hasThreeValuedClosure": true,
+    "mathlibImports": 0,
+    "present": true,
+    "sha256": "91f52bb639594fa9b5b60de05ed79be9fab1107749a6f5f73fbd11bde70f293f",
+    "theoremCount": 53
+  },
+  "maintainer": "macxman",
+  "privacyGate": "PRIVACY_CLEAN",
+  "verdict": "VERIFIED_29_OF_29"
+}

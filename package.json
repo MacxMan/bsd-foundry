@@ -1,0 +1,31 @@
+{
+  "name": "bsd-foundry",
+  "version": "2.8.0",
+  "description": "Zero-dependency deterministic verification and frontier attack foundry for the Birch and Swinnerton-Dyer Conjecture: Strong BSD Ranks 0-3, 4-Leap Attack, Kurihara Euler-Hypercube Collapse, Twin-Survivor Tunnels, Tame Variance Pigeonhole, Quadratic Kurihara-Plucker Reciprocity, Phase IX Debunker Hardening, Phase X Wild 4th-Moment / Rank-3 Plucker / Blind Cramer Recovery, Phase XI Cross-Pool Collapse (Schatten-S6, Witt/Fargues-Fontaine, Iterative Minkowski-BSD), and Phase XII Reframed All-k Moment Tower, Multi-Prime Sha Elimination, Unconditional |Sha|>=1 LLL & 4-Face Master Closure.",
+  "type": "module",
+  "main": "verify_runner.mjs",
+  "scripts": {
+    "test": "node --test util_bsd_core.test.mjs && node verify_runner.mjs",
+    "test:unit": "node --test util_bsd_core.test.mjs",
+    "verify": "node verify_runner.mjs",
+    "verify:fast": "node campaign_25_debunker_hardening_sha_impersonation_gram.mjs && node campaign_26_wild_fourth_moment_rank3_plucker_blind_recovery.mjs && node campaign_27_cross_pool_collapse_schatten_witt_minkowski.mjs && node campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs && node campaign_29_superobserver_4face_hypergeom_closure.mjs",
+    "receipt": "node verify_runner.mjs --write-receipt",
+    "sandbox": "node sandbox_harness.mjs"
+  },
+  "keywords": [
+    "birch-and-swinnerton-dyer",
+    "elliptic-curves",
+    "l-functions",
+    "tate-shafarevich",
+    "heegner-points",
+    "gross-zagier",
+    "two-descent",
+    "lean4",
+    "verification-foundry"
+  ],
+  "author": "macxman",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
