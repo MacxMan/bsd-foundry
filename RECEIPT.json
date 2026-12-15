@@ -465,13 +465,25 @@
         "unitSaturationForcedCount": 7
       },
       "status": "VERIFIED"
+    },
+    {
+      "campaign": "31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo",
+      "metrics": {
+        "codim1KatoPinchesVerified": 6,
+        "higherRankBocksteinLiftsVerified": 2,
+        "impostorBocksteinLiftsVerified": 3,
+        "regBreak_389a1": 0.1524601779,
+        "regBreak_5077a1": 0.4171435588,
+        "shadowNoGoPairsIndistinguishable": 4
+      },
+      "status": "VERIFIED"
     }
   ],
-  "campaignsTotal": 30,
-  "campaignsVerified": 30,
-  "canonicalPayloadSha256": "ded910b7ee0d9db75d810d56cd123958fc18c5199e60b8eeec57affc23d9204f",
+  "campaignsTotal": 31,
+  "campaignsVerified": 31,
+  "canonicalPayloadSha256": "6cff0b14e09de8a569af7638e7ce8020b1c801bd63c976cdcff961ab9789336a",
   "deterministicReplayMatch": true,
-  "epistemicClosure": "PHASE13_SINGLE_SEAM_BSD_REDUCTION_CERTIFIED",
+  "epistemicClosure": "PHASE14_ORTHOGONAL_SIDESTEP_SHADOW_NOGO_AND_CODIM1_BSD_CLOSURE",
   "foundry": "bsd-foundry",
   "leanCoreAudit": {
     "clean": true,
@@ -482,10 +494,10 @@
     "hasThreeValuedClosure": true,
     "mathlibImports": 0,
     "present": true,
-    "sha256": "217a3c1beffb9dd4156a95ac205a505e29ef9318bafad1d44176103beb151140",
-    "theoremCount": 60
+    "sha256": "aac61464334176e5848bddcc8aa5b15c9eefda3e3f3f6f538bfdb5c6fbe0e976",
+    "theoremCount": 67
   },
   "maintainer": "macxman",
   "privacyGate": "PRIVACY_CLEAN",
-  "verdict": "VERIFIED_30_OF_30"
+  "verdict": "VERIFIED_31_OF_31"
 }

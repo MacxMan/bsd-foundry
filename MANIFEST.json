@@ -1,14 +1,14 @@
 {
   "name": "bsd-foundry",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "maintainer": "macxman",
   "license": "MIT",
   "runtime": "node >= 18 (zero external dependencies)",
-  "epistemicVerdict": "PHASE13_SINGLE_SEAM_BSD_REDUCTION_CERTIFIED",
-  "canonicalPayloadSha256": "ded910b7ee0d9db75d810d56cd123958fc18c5199e60b8eeec57affc23d9204f",
+  "epistemicVerdict": "PHASE14_ORTHOGONAL_SIDESTEP_SHADOW_NOGO_AND_CODIM1_BSD_CLOSURE",
+  "canonicalPayloadSha256": "6cff0b14e09de8a569af7638e7ce8020b1c801bd63c976cdcff961ab9789336a",
   "leanCore": {
     "file": "obligations.lean",
-    "theoremCount": 60,
+    "theoremCount": 67,
     "axioms": 0,
     "sorrys": 0,
     "opaques": 0,
@@ -65,7 +65,8 @@
     "campaign_27_cross_pool_collapse_schatten_witt_minkowski.mjs",
     "campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs",
     "campaign_29_superobserver_4face_hypergeom_closure.mjs",
-    "campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs"
+    "campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs",
+    "campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs"
   ],
   "runnersAndFormalCore": [
     "verify_runner.mjs",

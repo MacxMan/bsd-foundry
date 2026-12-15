@@ -25,6 +25,7 @@ import { runCampaign27 } from "./campaign_27_cross_pool_collapse_schatten_witt_m
 import { runCampaign28 } from "./campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs";
 import { runCampaign29 } from "./campaign_29_superobserver_4face_hypergeom_closure.mjs";
 import { runCampaign30 } from "./campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs";
+import { runCampaign31 } from "./campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs";
 
 export function inspectCurveFull(label) {
   const c = CANONICAL_CURVES[label];
@@ -112,6 +113,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(JSON.stringify({ c28: runCampaign28(), c29: runCampaign29() }, null, 2));
   } else if (cmd === "phase13") {
     console.log(JSON.stringify(runCampaign30(), null, 2));
+  } else if (cmd === "phase14") {
+    console.log(JSON.stringify(runCampaign31(), null, 2));
   } else {
     const summary = ["11a1", "571a1", "681b1", "1058d1", "37a1", "389a1", "5077a1"].map(inspectCurveFull);
     console.log(JSON.stringify(summary.map(s => ({

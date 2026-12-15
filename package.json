@@ -1,14 +1,14 @@
 {
   "name": "bsd-foundry",
-  "version": "2.9.0",
-  "description": "Zero-dependency deterministic verification and frontier attack foundry for the Birch and Swinnerton-Dyer Conjecture: Strong BSD Ranks 0-3, All-k Schatten Tower, Multi-Prime Kurihara Intersection, Witt/Fargues-Fontaine Bridge, Unconditional |Sha|>=1 LLL, 4-Face Master Closure, and Phase XIII Analytic L1 Deligne Cutoff & Single-Seam BSD Reduction.",
+  "version": "3.0.0",
+  "description": "Zero-dependency deterministic verification and frontier attack foundry for the Birch and Swinnerton-Dyer Conjecture: Strong BSD Ranks 0-3, All-k Schatten Tower, Multi-Prime Kurihara Intersection, Unconditional |Sha|>=1 LLL, Phase XIII Analytic L1 Deligne Cutoff & Single-Seam BSD Reduction, and Phase XIV Orthogonal Sidestep Collapse (Bockstein p^k Lifting, Codimension-1 Parity Pin & Funnel Shadow-Symmetry No-Go).",
   "type": "module",
   "main": "verify_runner.mjs",
   "scripts": {
     "test": "node --test util_bsd_core.test.mjs && node verify_runner.mjs",
     "test:unit": "node --test util_bsd_core.test.mjs",
     "verify": "node verify_runner.mjs",
-    "verify:fast": "node campaign_27_cross_pool_collapse_schatten_witt_minkowski.mjs && node campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs && node campaign_29_superobserver_4face_hypergeom_closure.mjs && node campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs",
+    "verify:fast": "node campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs && node campaign_29_superobserver_4face_hypergeom_closure.mjs && node campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs && node campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs",
     "receipt": "node verify_runner.mjs --write-receipt",
     "sandbox": "node sandbox_harness.mjs"
   },

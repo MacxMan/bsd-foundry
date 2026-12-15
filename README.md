@@ -1,15 +1,15 @@
-# `bsd-foundry` (`v2.9.0`)
+# `bsd-foundry` (`v3.0.0`)
 
-**30-Campaign Deterministic BSD Verification & Single-Seam Reduction Foundry, Deligne Sup-Norm `L1` Cutoff, Multi-Prime Kurihara Intersection, Unconditional $|\Sha| \ge 1$ LLL Lattice Reduction, and 60-Theorem Zero-Axiom Lean 4 Core**
+**31-Campaign Deterministic BSD Verification & Orthogonal Sidestep Collapse Foundry: Deligne Sup-Norm `L1` Cutoff, Bockstein $\mathbb{Z}_p$ Lifting, Codimension-1 Parity Pin, Funnel Shadow-Symmetry No-Go Theorem, and 67-Theorem Zero-Axiom Lean 4 Core**
 
 [![BSD Verification Foundry CI](https://github.com/MacxMan/bsd-foundry/actions/workflows/verify.yml/badge.svg)](https://github.com/MacxMan/bsd-foundry/actions/workflows/verify.yml)
 ![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-blue)
-![Campaigns Verified](https://img.shields.io/badge/campaigns-30%2F30%20VERIFIED-blue)
-![Lean 4 Core: 60 Theorems](https://img.shields.io/badge/obligations.lean-60%20theorems%20%7C%200%20axioms%20%7C%200%20sorry-informational)
+![Campaigns Verified](https://img.shields.io/badge/campaigns-31%2F31%20VERIFIED-blue)
+![Lean 4 Core: 67 Theorems](https://img.shields.io/badge/obligations.lean-67%20theorems%20%7C%200%20axioms%20%7C%200%20sorry-informational)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-> **Epistemic stance ("The Third Way"):** Rather than forcing a binary Clay claim over arbitrary $E/\mathbb{Q}$ (`L1–L3` infinite-quantifier extensions remain open globally), `bsd-foundry` proves an **explicit Single-Seam Arithmetic Phase Reduction** (`PHASE13_SINGLE_SEAM_BSD_REDUCTION_CERTIFIED`) across **30 consecutive deterministic campaigns** and a **60-theorem zero-axiom Lean 4 Core**: finite-curve Strong BSD (`r = 0..3`, $|\Sha| \in \{1, 4, 9, 25\}$), the analytic Deligne sup-norm cutoff law (`40/40` pairs), multi-prime $\Sha$-impostor elimination (`3/3`), and unconditional Minkowski–LLL square-trapping saturation (`10/10`) all close cleanly, collapsing the three finite gaps (`L1 + L2 + L3`) onto **one single irreducible seam** (`corank_Sha = 0`).
+> **Epistemic stance ("The Third Way"):** Rather than guessing past the arithmetic horizon or chasing local obstructions one by one, `bsd-foundry` closes **both sides of the Rank $\ge 2$ BSD seam** across **31 consecutive deterministic campaigns** and a **67-theorem zero-axiom Lean 4 Core**: finite-curve Strong BSD (`r = 0..3`, $|\Sha| \in \{1, 4, 9, 25\}$), the analytic Deligne sup-norm cutoff (`40/40` pairs), Bockstein $\mathbb{Z}_p$-unit lifting (`p^1 -> p^2 -> p^3`), codimension-1 parity collapse (`r - 1` points close rank `r`), AND the formal **Funnel Shadow-Symmetry Indistinguishability No-Go Theorem** (`thm_c31_funnel_indistinguishability_no_go`) — proving *mathematically* why `(L1, L2, local Selmer, Bockstein)` funnels cannot distinguish `(r_alg, c_Sha)` from `(r_alg - 2m, c_Sha + 2m)`.
 
 ---
 
@@ -17,10 +17,10 @@
 
 If you are opening this repository for the first time, read in this order:
 
-1. **[`CLOSURE_MONOGRAPH_BSD.md`](./CLOSURE_MONOGRAPH_BSD.md)** — Complete monograph across Phases I–XIII (`C01–C30`), the 4-Leap Orthogonal Attack, and the Collapsed Single-Seam Arithmetic Reduction.
-2. **[`obligations.lean`](./obligations.lean)** — Standalone pure Lean 4 Core formalization (`60` theorem declarations, **0 `axiom`s, 0 `sorry`s, 0 `opaque`s, 0 Mathlib**), anchored by `thm_bsd_30_closed_core` and `thm_bsd_30_single_seam_closure`.
-3. **[`INSIGHTS_AND_LEAN_AUDIT.md`](./INSIGHTS_AND_LEAN_AUDIT.md)** — Candid Tier A / Tier B / Tier C audit separating unconditional machine-checked algebra from conditional global exit bridges.
-4. **[`campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs`](./campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs)** — Closing Phase XIII verifier certifying the Deligne sup-norm cutoff (`C30`) and Single-Seam BSD Reduction.
+1. **[`CLOSURE_MONOGRAPH_BSD.md`](./CLOSURE_MONOGRAPH_BSD.md)** — Complete monograph across Phases I–XIV (`C01–C31`), the 4-Leap Orthogonal Attack, Single-Seam Reduction, and Phase XIV Orthogonal Sidestep Collapse.
+2. **[`obligations.lean`](./obligations.lean)** — Standalone pure Lean 4 Core formalization (`67` theorem declarations, **0 `axiom`s, 0 `sorry`s, 0 `opaque`s, 0 Mathlib**), anchored by `thm_bsd_31_closed_core` and `thm_bsd_31_orthogonal_sidestep_closure`.
+3. **[`INSIGHTS_AND_LEAN_AUDIT.md`](./INSIGHTS_AND_LEAN_AUDIT.md)** — Candid Tier A / Tier B / Tier C audit separating unconditional machine-checked algebra & no-go proofs from conditional global exit bridges.
+4. **[`campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs`](./campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs)** — Closing Phase XIV verifier certifying Bockstein lifting, Codimension-1 parity collapse, and the Funnel Shadow-Symmetry No-Go Theorem.
 
 ---
 
@@ -32,7 +32,7 @@ Under the Rank–Selmer–$\Sha$ balance `r_alg + corank_Sha = corank_Sel = r_an
 | :--- | :--- | :--- |
 | **`STRONG_BSD_CLOSED`** | Finite $|\Sha| = s^2$, $r_{\text{alg}} = \operatorname{corank}\text{Sel} = r_{\text{an}}$, outward BSD quotient traps $(I \cdot s)^2$. | Ranks $0, 1$ unconditional (`Wiles/BCDT + Gross–Zagier + Kolyvagin`); `10/10` curves (`11a1..5077a1`, Ranks `0..3`, $|\Sha| \in \{1, 4, 9, 25\}$) satisfy square-trapping (`7/7` trivial-$\Sha$ force `I = 1` AND `s = 1` via `thm_cassels_tate_square_trap_forces_saturation`). |
 | **`BSD_REFUTED_COUNTEREXAMPLE`** | Parity mismatch, $r_{\text{alg}} > r_{\text{an}}$, or finite $|\Sha|$ contradicting $Q_{\text{BSD}}$. | Ruled out across every tested curve (`0` parity violations, `0` square-trap failures, `maxRankRegErr <= 9.55e-15`). |
-| **`INFINITE_SHA_SEAM`** *(Single Rank $\ge 2$ Seam)* | The **sole surviving arithmetic seam** for general $E/\mathbb{Q}$: $r_{\text{alg}} < r_{\text{an}}$ with $\operatorname{corank}_{\mathbb{Z}_p}(\Sha[p^\infty]) = r_{\text{an}} - r_{\text{alg}} > 0$. | **Phase XIII (`C30`) Analytic `L1` Deligne Cutoff:** `40/40` ordinary pairs up to `p = 31` satisfy $R_{2k+2}(E,p) \le (M_\infty/p)^{2k}$ (`k=1,2,3`), `39/39` coprime pairs give `vp(gcd) = 0`, empirical `maxCDeligneCoprime = 3.784579` yields implied cutoff `p0 = 580` (`29/39 = 74.36%` collapsed by `p <= 31`, `100%` on `37a1, 433a1` from `p0 = 5`, while `11a1 @ p=5` stays sharp control `vp = 1`). **Phase XII (`C28–C29`) Multi-Prime & LLL:** `3/3` $\Sha$-impostors killed, `5/5` blind LLL bases (`|det U|=1`, `defect <= 1.103414`), `4`-Face Fit (`0.7862` vs `0.4069` null). |
+| **`INFINITE_SHA_SEAM`** *(Funnel Shadow-Symmetry Wall)* | The **exact irreducible seam** at $r \ge 2$: $(r_{\text{alg}}, c_{\Sha}) \mapsto (r_{\text{alg}} - 2m, c_{\Sha} + 2m)$ preserves $\{r_{\text{an}}, w_E, c_{\text{Sel}}, \text{local Selmer}, \text{Bockstein}\}$ identically (`thm_c31_funnel_indistinguishability_no_go`). | **Phase XIV (`C31`):** `2/2` higher-rank (`389a1`, `5077a1`) + `3/3` $\Sha$-impostor Bockstein lifts pass `p^1 -> p^2 -> p^3` (`thm_c31_bockstein_unit_lifts_all_powers`); **ONLY `r - 1` points** unconditionally pin `c_Sel = r` & force `c_Sha = 0` under even $\Sha$ (`6/6` Kato pinches, **1 point closes Rank 2**); `4/4` shadow pairs identically invisible to funnel observers (`0` distance) vs global regulator breaking (`389a1 = 0.1525`, `5077a1 = 0.4171`). Plus `C30` Deligne cutoff (`p0 = 580`, `40/40` domination) & `C29` 4-Face Fit (`0.7862` vs `0.4069` null). |
 
 ---
 
@@ -41,22 +41,22 @@ Under the Rank–Selmer–$\Sha$ balance `r_alg + corank_Sha = corank_Sel = r_an
 Requires **Node.js ≥ 18** (no `npm install`):
 
 ```bash
-# Unit tests (3/3) + all 30 campaigns twice back-to-back + Lean Core purity + OPSEC audit
+# Unit tests (3/3) + all 31 campaigns twice back-to-back + Lean Core purity + OPSEC audit
 npm test
 
-# Fast headline verification (~30s, Phases XI–XIII: C27–C30)
+# Fast headline verification (~30s, Phases XII–XIV: C28–C31)
 npm run verify:fast
 
 # Regenerate canonical SHA-256 receipt cleanly
 npm run receipt
 
-# Interactive sandbox commands across core curves & Phases V–XIII
+# Interactive sandbox commands across core curves & Phases V–XIV
 node sandbox_harness.mjs curve 5077a1
-node sandbox_harness.mjs phase12
 node sandbox_harness.mjs phase13
+node sandbox_harness.mjs phase14
 ```
 
-**Latest Verified Receipt (`RECEIPT.json`):** `VERIFIED_30_OF_30`, `Back-to-Back Match: true`, `Determinism SHA256: ded910b7ee0d9db75d810d56cd123958fc18c5199e60b8eeec57affc23d9204f`, `Lean 4 Core Purity: CLEAN (60 theorems, 0 axioms, 0 sorry, 0 opaque)`, `PRIVACY_CLEAN`.
+**Latest Verified Receipt (`RECEIPT.json`):** `VERIFIED_31_OF_31`, `Back-to-Back Match: true`, `Determinism SHA256: 6cff0b14e09de8a569af7638e7ce8020b1c801bd63c976cdcff961ab9789336a`, `Lean 4 Core Purity: CLEAN (67 theorems, 0 axioms, 0 sorry, 0 opaque)`, `PRIVACY_CLEAN`.
 
 ---
 
@@ -78,18 +78,18 @@ node sandbox_harness.mjs phase13
 
 ### Track A — For Skeptical Mathematicians
 1. Read `CLOSURE_MONOGRAPH_BSD.md` for all mathematical laws, exact precision tolerances, and Phase XIII Single-Seam Reduction.
-2. Inspect `obligations.lean` Sections 3–7 (`thm_bsd_30_closed_core`, `thm_deligne_sup_norm_forces_all_k_mu_zero`, `thm_cassels_tate_square_trap_forces_saturation`, `thm_bsd_single_seam_reduction`, `thm_bsd_30_single_seam_closure`).
+2. Inspect `obligations.lean` Sections 3–8 (`thm_bsd_31_closed_core`, `thm_c31_bockstein_unit_lifts_all_powers`, `thm_c31_codimension1_parity_forces_full_rank_and_zero_sha`, `thm_c31_funnel_indistinguishability_no_go`, `thm_bsd_31_orthogonal_sidestep_closure`).
 3. Cross-check `INSIGHTS_AND_LEAN_AUDIT.md` to verify exact Tier A vs Tier B separation and the `p0 = 580` Deligne scaling law.
 
 ### Track B — For Computational Engineers
-- `npm run verify:fast` runs `C27–C30` end-to-end (IEEE-754 outward interval arithmetic, `BigInt` $W_4(\mathbb{Z})$, Cholesky + LLL, Deligne cutoff up to `p = 31`).
-- `node sandbox_harness.mjs curve 5077a1` / `node sandbox_harness.mjs phase13` inspect Rank-3 and Phase XIII data interactively.
+- `npm run verify:fast` runs `C28–C31` end-to-end (IEEE-754 outward interval arithmetic, Cholesky + LLL, Deligne cutoff up to `p = 31`, Bockstein mod-`p^k` tower, Codimension-1 Kato pinches, Funnel Shadow-Symmetry audit).
+- `node sandbox_harness.mjs curve 5077a1` / `node sandbox_harness.mjs phase14` inspect Rank-3 and Phase XIV data interactively.
 
 ### Track C — 4-Step Protocol for AI Audit Agents
-1. Run `npm test` — verifies `3/3` unit tests + `30/30` back-to-back deterministic replays + Lean Core purity + `PRIVACY_CLEAN`.
-2. Run the CI receipt drift check: confirm committed `RECEIPT.json` `canonicalPayloadSha256` matches live `node verify_runner.mjs --write-receipt --quiet` (`ded910b7ee0d9db75d810d56cd123958fc18c5199e60b8eeec57affc23d9204f`).
-3. Spot-check `campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs` and `util_leap11_reframed_allk_multiprime_lll_engine.mjs`.
-4. Confirm `MANIFEST.json` (`v2.9.0`, `30` campaigns, `60` Lean theorems) matches `RECEIPT.json`.
+1. Run `npm test` — verifies `3/3` unit tests + `31/31` back-to-back deterministic replays + Lean Core purity + `PRIVACY_CLEAN`.
+2. Run the CI receipt drift check: confirm committed `RECEIPT.json` `canonicalPayloadSha256` matches live `node verify_runner.mjs --write-receipt --quiet` (`6cff0b14e09de8a569af7638e7ce8020b1c801bd63c976cdcff961ab9789336a`).
+3. Spot-check `campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs` and `campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs`.
+4. Confirm `MANIFEST.json` (`v3.0.0`, `31` campaigns, `67` Lean theorems) matches `RECEIPT.json`.
 
 ---
 

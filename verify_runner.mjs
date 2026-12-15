@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Master Deterministic Verification Runner for the BSD Verification Foundry (30 Campaigns: 16 Core + 5 Frontier Leaps + Phase VI Hypercube + Phase VII Tunnels + Phase VIII Quadratic Plucker & Tame Pigeonhole + Phase IX Debunker Hardening + Phase X Wild 4th-Moment L1 / Rank-3 Plucker / Blind Cramer Point Recovery + Phase XI Cross-Pool Multi-Engine Collapse + Phase XII Reframed All-k Tower, Multi-Prime Sha Elimination, |Sha|>=1 LLL & 4-Face Master Closure + Phase XIII Analytic L1 Deligne Cutoff & Single-Seam BSD Reduction).
-// Runs all 30 campaigns back-to-back, verifies bit-exact SHA-256 determinism,
+// Master Deterministic Verification Runner for the BSD Verification Foundry (31 Campaigns: 16 Core + 5 Frontier Leaps + Phase VI Hypercube + Phase VII Tunnels + Phase VIII Quadratic Plucker & Tame Pigeonhole + Phase IX Debunker Hardening + Phase X Wild 4th-Moment L1 / Rank-3 Plucker / Blind Cramer Point Recovery + Phase XI Cross-Pool Multi-Engine Collapse + Phase XII Reframed All-k Tower, Multi-Prime Sha Elimination, |Sha|>=1 LLL & 4-Face Master Closure + Phase XIII Analytic L1 Deligne Cutoff & Single-Seam BSD Reduction + Phase XIV Orthogonal Sidestep Collapse: Bockstein p^k Lifting, Codimension-1 Parity Pin & Funnel Shadow-Symmetry No-Go).
+// Runs all 31 campaigns back-to-back, verifies bit-exact SHA-256 determinism,
 // audits Pure Lean 4 Core purity (0 axioms, 0 sorry, 0 opaque, 0 Mathlib),
 // and enforces a strict OPSEC PRIVACY_CLEAN gate.
 
@@ -39,6 +39,7 @@ import { runCampaign27 } from "./campaign_27_cross_pool_collapse_schatten_witt_m
 import { runCampaign28 } from "./campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs";
 import { runCampaign29 } from "./campaign_29_superobserver_4face_hypergeom_closure.mjs";
 import { runCampaign30 } from "./campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs";
+import { runCampaign31 } from "./campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
@@ -108,7 +109,8 @@ function runAllCampaignsOnce() {
   const all28 = [...all20, c21, c22, c23, c24, c25, c26, c27, c28];
   const c29 = runCampaign29(all28);
   const c30 = runCampaign30();
-  return [...all28, c29, c30];
+  const c31 = runCampaign31();
+  return [...all28, c29, c30, c31];
 }
 
 function auditLeanCorePurity() {
@@ -139,13 +141,13 @@ function auditLeanCorePurity() {
   }
   const mathlibImports = (codeOnly.match(/\bimport\s+Mathlib\b/g) || []).length;
   const theoremCount = (codeOnly.match(/\btheorem\b/g) || []).length;
-  const hasClosedCore = /\btheorem\s+thm_bsd_30_closed_core\b/.test(codeOnly);
-  const hasThreeValuedClosure = /\btheorem\s+thm_bsd_30_single_seam_closure\b/.test(codeOnly);
+  const hasClosedCore = /\btheorem\s+thm_bsd_31_closed_core\b/.test(codeOnly);
+  const hasThreeValuedClosure = /\btheorem\s+thm_bsd_31_orthogonal_sidestep_closure\b/.test(codeOnly);
   const clean =
     inC === 0 &&
     badHits.length === 0 &&
     mathlibImports === 0 &&
-    theoremCount >= 58 &&
+    theoremCount >= 66 &&
     hasClosedCore &&
     hasThreeValuedClosure;
   return {
@@ -209,15 +211,15 @@ function main() {
   const privacyAudit = auditPrivacyOpsec();
 
   const verifiedCount = run1.filter(r => r.status === "VERIFIED").length;
-  const allVerified = verifiedCount === 30 && deterministicMatch && leanAudit.clean && privacyAudit.gate === "PRIVACY_CLEAN";
+  const allVerified = verifiedCount === 31 && deterministicMatch && leanAudit.clean && privacyAudit.gate === "PRIVACY_CLEAN";
 
   const receipt = canonicalize({
     foundry: "bsd-foundry",
     maintainer: "macxman",
-    verdict: allVerified ? "VERIFIED_30_OF_30" : "FAILED",
-    epistemicClosure: "PHASE13_SINGLE_SEAM_BSD_REDUCTION_CERTIFIED",
+    verdict: allVerified ? "VERIFIED_31_OF_31" : "FAILED",
+    epistemicClosure: "PHASE14_ORTHOGONAL_SIDESTEP_SHADOW_NOGO_AND_CODIM1_BSD_CLOSURE",
     campaignsVerified: verifiedCount,
-    campaignsTotal: 30,
+    campaignsTotal: 31,
     deterministicReplayMatch: deterministicMatch,
     canonicalPayloadSha256: hash1,
     leanCoreAudit: leanAudit,
@@ -235,13 +237,13 @@ function main() {
 
   if (!quiet) {
     console.log("========================================================================");
-    console.log("  BSD CONJECTURE VERIFICATION FOUNDRY — 30-CAMPAIGN REPLAY RUNNER");
+    console.log("  BSD CONJECTURE VERIFICATION FOUNDRY — 31-CAMPAIGN REPLAY RUNNER");
     console.log("========================================================================");
     for (const c of run1) {
       console.log(`  [${c.status.padEnd(8)}] ${c.campaign}`);
     }
     console.log("------------------------------------------------------------------------");
-    console.log(`  Campaigns Verified : ${verifiedCount}/30`);
+    console.log(`  Campaigns Verified : ${verifiedCount}/31`);
     console.log(`  Determinism SHA256 : ${hash1}`);
     console.log(`  Back-to-Back Match : ${deterministicMatch}`);
     console.log(`  Lean 4 Core Purity : ${leanAudit.clean ? `CLEAN (${leanAudit.theoremCount} theorems, 0 axioms, 0 sorry, 0 opaque)` : JSON.stringify(leanAudit)}`);

@@ -1,10 +1,10 @@
 # Birch and Swinnerton-Dyer Conjecture Foundry — Verification & 4-Leap Frontier Monograph
 
-**Repository:** `bsd-foundry` (`v2.9.0`)  
+**Repository:** `bsd-foundry` (`v3.0.0`)  
 **Maintainer:** `macxman`  
 **License:** MIT  
-**Canonical Replay SHA-256:** `ded910b7ee0d9db75d810d56cd123958fc18c5199e60b8eeec57affc23d9204f`  
-**Certified Status:** `PHASE13_SINGLE_SEAM_BSD_REDUCTION_CERTIFIED` (`30/30 VERIFIED`, `PRIVACY_CLEAN`, Pure Lean 4 Core `obligations.lean`: `60 theorem declarations / 0 axioms / 0 sorry / 0 opaque`)
+**Canonical Replay SHA-256:** `6cff0b14e09de8a569af7638e7ce8020b1c801bd63c976cdcff961ab9789336a`  
+**Certified Status:** `PHASE14_ORTHOGONAL_SIDESTEP_SHADOW_NOGO_AND_CODIM1_BSD_CLOSURE` (`31/31 VERIFIED`, `PRIVACY_CLEAN`, Pure Lean 4 Core `obligations.lean`: `67 theorem declarations / 0 axioms / 0 sorry / 0 opaque`)
 
 ---
 
@@ -248,9 +248,9 @@ Phase XII eliminates the three remaining self-imposed worker framing traps (`uti
 
 ---
 
-## 6. Pure Lean 4 Core Formalization (`obligations.lean` — 60 Declarations)
+## 6. Pure Lean 4 Core Formalization (`obligations.lean` — 67 Declarations)
 
-`obligations.lean` follows the zero-axiom **Pure Lean 4 Core & 3-Valued Super-Observer Phase Closure** architecture (`60` total `theorem` declarations, `0` custom `axiom`s, `0` `sorry`s, `0` `opaque`, `0` `admit`, `0` `unsafe`, `0` Mathlib tactics; see [`INSIGHTS_AND_LEAN_AUDIT.md`](./INSIGHTS_AND_LEAN_AUDIT.md)):
+`obligations.lean` follows the zero-axiom **Pure Lean 4 Core & 3-Valued Super-Observer Phase Closure** architecture (`67` total `theorem` declarations, `0` custom `axiom`s, `0` `sorry`s, `0` `opaque`, `0` `admit`, `0` `unsafe`, `0` Mathlib tactics; see [`INSIGHTS_AND_LEAN_AUDIT.md`](./INSIGHTS_AND_LEAN_AUDIT.md)):
 
 - **Section 1 & 2 — Concrete Finite-Scale & Structural Citadel Theorems (1–12):** `thm_c01_canonical_curves_nonsingular`, `thm_c04_canonical_generators_on_curves`, `thm_c06_sha_staircase_perfect_squares`, `thm_c03_root_number_parity_table`, `thm_c03_root_number_sq_one`, `thm_c10_two_isogeny_rank_upper_bound`, `thm_c10_rank_zero_selmer_excess_forces_sha2`, `thm_c10_curve_E17_nontrivial_sha2`, `thm_c14_rank_ge_2_annihilates_heegner_derivative`, `thm_c16_bsd_phase_classification_total`, `thm_c16_general_rank_ge_2_hits_citadel_wall`, `thm_c16_citadel_four_faces_distinct`.
 - **Section 3 — Debunker-Proof 3-Valued Super-Observer Phase Closure (13–15, ZERO Custom Axioms):**
@@ -277,19 +277,26 @@ Phase XII eliminates the three remaining self-imposed worker framing traps (`uti
   - `thm_bsd_single_seam_reduction` — collapses `L1 + L2 + L3` under `rAlg + corankSha = corankSel = rAn` into the single seam `rAlg = rAn ↔ corankSha = 0`.
   - `thm_bsd_30_closed_core` and `thm_bsd_30_single_seam_closure`.
 
+- **Section 8 — Phase XIV Orthogonal Sidestep Collapse (`C31`, 7 Theorems):**
+  - `thm_c31_bockstein_unit_lifts_all_powers` — universal proof that any mod-`p` unit lifts non-zero across all `p^k` (`k >= 1`).
+  - `thm_c31_codimension1_unconditional_selmer_pin` — unconditionally pins `cSel = rAn` from `rAn - 1` points + Kato + parity.
+  - `thm_c31_codimension1_parity_forces_full_rank_and_zero_sha` — under even `cSha`, `rAn - 1` points force `rAlg = rAn` and `cSha = 0`.
+  - `thm_c31_shadow_symmetry_preserves_selmer_and_parity` & `thm_c31_funnel_indistinguishability_no_go` — universal no-go theorem proving every funnel observer `obs : FunnelObservable -> beta` is blind to `(rAlg, cSha) <-> (rAlg - 2m, cSha + 2m)`.
+  - `thm_bsd_31_closed_core` and `thm_bsd_31_orthogonal_sidestep_closure`.
+
 ---
 
 ## 7. Reproducibility & Verification Commands
 
 ```bash
-# Run unit tests + all 30 campaigns twice back-to-back, verify canonical SHA-256,
+# Run unit tests + all 31 campaigns twice back-to-back, verify canonical SHA-256,
 # audit Lean 4 Core purity (obligations.lean), and enforce PRIVACY_CLEAN:
 npm test
 
-# Fast headline verification (Phases XI-XIII: C27-C30):
+# Fast headline verification (Phases XII-XIV: C28-C31):
 npm run verify:fast
 
-# Inspect Phase V–XIII Frontier Leaps, Debunker Hardening & Single-Seam Closure interactively:
+# Inspect Phase V–XIV Frontier Leaps, Debunker Hardening & Orthogonal Sidestep interactively:
 node sandbox_harness.mjs mazur 5077a1 13
 node sandbox_harness.mjs padic 5077a1 7
 node sandbox_harness.mjs kolyvagin
@@ -304,4 +311,5 @@ node sandbox_harness.mjs phase10
 node sandbox_harness.mjs phase11
 node sandbox_harness.mjs phase12
 node sandbox_harness.mjs phase13
+node sandbox_harness.mjs phase14
 ```
