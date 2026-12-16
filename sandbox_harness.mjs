@@ -26,6 +26,10 @@ import { runCampaign28 } from "./campaign_28_reframed_allk_multiprime_sha_and_ll
 import { runCampaign29 } from "./campaign_29_superobserver_4face_hypergeom_closure.mjs";
 import { runCampaign30 } from "./campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs";
 import { runCampaign31 } from "./campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs";
+import { runCampaign32 } from "./campaign_32_global_symmetry_breaker_and_adelic_bsd_closure.mjs";
+import { runCampaign33 } from "./campaign_33_padic_strong_bsd_linvariant_and_algebraicity_closure.mjs";
+import { runCampaign34 } from "./campaign_34_nonabelian_cubic_chabauty_and_genus2_visibility.mjs";
+import { runCampaign35 } from "./campaign_35_allr_problem_spanning_bsd_spine.mjs";
 
 export function inspectCurveFull(label) {
   const c = CANONICAL_CURVES[label];
@@ -115,6 +119,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(JSON.stringify(runCampaign30(), null, 2));
   } else if (cmd === "phase14") {
     console.log(JSON.stringify(runCampaign31(), null, 2));
+  } else if (cmd === "phase15") {
+    console.log(JSON.stringify(runCampaign32(), null, 2));
+  } else if (cmd === "phase16") {
+    console.log(JSON.stringify(runCampaign33(), null, 2));
+  } else if (cmd === "phase17") {
+    console.log(JSON.stringify(runCampaign34(), null, 2));
+  } else if (cmd === "phase18") {
+    console.log(JSON.stringify(runCampaign35(), null, 2));
   } else {
     const summary = ["11a1", "571a1", "681b1", "1058d1", "37a1", "389a1", "5077a1"].map(inspectCurveFull);
     console.log(JSON.stringify(summary.map(s => ({

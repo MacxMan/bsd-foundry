@@ -1,14 +1,14 @@
 {
   "name": "bsd-foundry",
-  "version": "3.0.0",
+  "version": "3.4.0",
   "maintainer": "macxman",
   "license": "MIT",
   "runtime": "node >= 18 (zero external dependencies)",
-  "epistemicVerdict": "PHASE14_ORTHOGONAL_SIDESTEP_SHADOW_NOGO_AND_CODIM1_BSD_CLOSURE",
-  "canonicalPayloadSha256": "6cff0b14e09de8a569af7638e7ce8020b1c801bd63c976cdcff961ab9789336a",
+  "epistemicVerdict": "PHASE18_ALLR_PROBLEM_SPANNING_BSD_SPINE",
+  "canonicalPayloadSha256": "8060ae8d8695e7b661ed02e85843ca14c7067d0534cefc10aad4ff73c88d4f3f",
   "leanCore": {
     "file": "obligations.lean",
-    "theoremCount": 67,
+    "theoremCount": 96,
     "axioms": 0,
     "sorrys": 0,
     "opaques": 0,
@@ -33,7 +33,11 @@
     "util_leap8_sha_impersonation_gram_hardening.mjs",
     "util_leap9_wild_fourth_moment_and_blind_plucker_engine.mjs",
     "util_leap10_cross_pool_collapse_engine.mjs",
-    "util_leap11_reframed_allk_multiprime_lll_engine.mjs"
+    "util_leap11_reframed_allk_multiprime_lll_engine.mjs",
+    "util_leap12_global_symmetry_breaker_and_adelic_closure.mjs",
+    "util_leap13_padic_heights_tate_linvariant_and_algebraicity.mjs",
+    "util_leap14_nonabelian_cubic_chabauty_and_genus2_visibility.mjs",
+    "util_leap15_allr_problem_spanning_bsd_spine.mjs"
   ],
   "campaigns": [
     "campaign_01_weierstrass_nagell_lutz_torsion.mjs",
@@ -66,7 +70,11 @@
     "campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs",
     "campaign_29_superobserver_4face_hypergeom_closure.mjs",
     "campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs",
-    "campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs"
+    "campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs",
+    "campaign_32_global_symmetry_breaker_and_adelic_bsd_closure.mjs",
+    "campaign_33_padic_strong_bsd_linvariant_and_algebraicity_closure.mjs",
+    "campaign_34_nonabelian_cubic_chabauty_and_genus2_visibility.mjs",
+    "campaign_35_allr_problem_spanning_bsd_spine.mjs"
   ],
   "runnersAndFormalCore": [
     "verify_runner.mjs",

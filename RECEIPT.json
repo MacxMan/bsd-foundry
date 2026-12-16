@@ -219,7 +219,7 @@
       "metrics": {
         "extraZeroKillFirstWitness446d1": true,
         "katoPinchesAchieved": 6,
-        "maxSymbolIntErr": 1.04e-13,
+        "maxSymbolIntErr": 1.045e-13,
         "mazurTateTargetsVerified": 7,
         "rank2NonZeroInI2ModI3_389a1": true,
         "rank3KatoPinchOn5077a1": true,
@@ -477,13 +477,73 @@
         "shadowNoGoPairsIndistinguishable": 4
       },
       "status": "VERIFIED"
+    },
+    {
+      "campaign": "32_global_symmetry_breaker_and_adelic_bsd_closure",
+      "metrics": {
+        "adelicCurvesClosedAllPrimes": 6,
+        "deligneTailCertifiedCurves": 10,
+        "e17HasseObstructionWitnesses": 3,
+        "e34NonTorsionLiftsFromSel2": 4,
+        "funnelNoGoScenariosBrokenByCodim1Bit": 4,
+        "liveKatoPinchedPrimePairs": 19,
+        "twoCoveringSymmetryBroken": true
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "C33_PADIC_STRONG_BSD_LINVARIANT_AND_ALGEBRAICITY_CLOSURE",
+      "metrics": {
+        "allChecksPassed": true,
+        "extraVanishingConcordant": "89a1@5,446d1@7",
+        "padicStrongBSDMatches": "18/18",
+        "rank1_37a1_mod125": "120===120",
+        "rank2LInvariantsNonZero": "4/4",
+        "rank2_389a1_mod625": "400===400"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "campaign_34_nonabelian_cubic_chabauty_and_genus2_visibility",
+      "metrics": {
+        "delignePoleLawNegHalfVerified": true,
+        "fisherC17_34_sha17_cosetsVisible": "3/3",
+        "fisherFullSha2Visible": true,
+        "overtakesRank31ByDepth8": true,
+        "rank1_37a1_p5_heldOut": "1/1",
+        "rank1_37a1_p7_heldOut": "2/2",
+        "rank2_389a1_p7_heldOut": "3/3",
+        "rank2_389a1_p7_perturbationsNonZero": "4/4",
+        "rank2_389a1_p7_resultantIntegralZeros": "10/10",
+        "rank2_433a1_p7_heldOut": "1/1",
+        "rank2_433a1_p7_perturbationsNonZero": "4/4",
+        "rank2_433a1_p7_resultantIntegralZeros": "8/8",
+        "rank3_5077a1_depth3BlindWitnessed": true,
+        "rank3_5077a1_p11_heldOut": "3/3",
+        "universalBSDStatus": "OPEN_FRONTIER_NOT_CLAIMED_CLOSED",
+        "wittDepth8AmbientDim": 70
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "campaign": "C35_ALLR_PROBLEM_SPANNING_BSD_SPINE",
+      "metrics": {
+        "allRankPadicInvariant": true,
+        "holonomy2DVerified": true,
+        "primeOnlyZerosCertified": 4,
+        "rank4StrongBSDSha": 0.9999999998,
+        "visibilityProductErr": 1.776e-14,
+        "weilMestreCurvesLocked": 10,
+        "weilMestreTotalCurves": 10
+      },
+      "status": "VERIFIED"
     }
   ],
-  "campaignsTotal": 31,
-  "campaignsVerified": 31,
-  "canonicalPayloadSha256": "6cff0b14e09de8a569af7638e7ce8020b1c801bd63c976cdcff961ab9789336a",
+  "campaignsTotal": 35,
+  "campaignsVerified": 35,
+  "canonicalPayloadSha256": "8060ae8d8695e7b661ed02e85843ca14c7067d0534cefc10aad4ff73c88d4f3f",
   "deterministicReplayMatch": true,
-  "epistemicClosure": "PHASE14_ORTHOGONAL_SIDESTEP_SHADOW_NOGO_AND_CODIM1_BSD_CLOSURE",
+  "epistemicClosure": "PHASE18_ALLR_PROBLEM_SPANNING_BSD_SPINE",
   "foundry": "bsd-foundry",
   "leanCoreAudit": {
     "clean": true,
@@ -494,10 +554,10 @@
     "hasThreeValuedClosure": true,
     "mathlibImports": 0,
     "present": true,
-    "sha256": "aac61464334176e5848bddcc8aa5b15c9eefda3e3f3f6f538bfdb5c6fbe0e976",
-    "theoremCount": 67
+    "sha256": "67162498b0df25d1aa43a8c7cd30cb8bf56979dc5ca4eaff9243daac2a7b2756",
+    "theoremCount": 96
   },
   "maintainer": "macxman",
   "privacyGate": "PRIVACY_CLEAN",
-  "verdict": "VERIFIED_31_OF_31"
+  "verdict": "VERIFIED_35_OF_35"
 }

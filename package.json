@@ -1,14 +1,14 @@
 {
   "name": "bsd-foundry",
-  "version": "3.0.0",
-  "description": "Zero-dependency deterministic verification and frontier attack foundry for the Birch and Swinnerton-Dyer Conjecture: Strong BSD Ranks 0-3, All-k Schatten Tower, Multi-Prime Kurihara Intersection, Unconditional |Sha|>=1 LLL, Phase XIII Analytic L1 Deligne Cutoff & Single-Seam BSD Reduction, and Phase XIV Orthogonal Sidestep Collapse (Bockstein p^k Lifting, Codimension-1 Parity Pin & Funnel Shadow-Symmetry No-Go).",
+  "version": "3.4.0",
+  "description": "Zero-dependency deterministic verification and frontier research foundry for the Birch and Swinnerton-Dyer Conjecture: All-r Problem-Spanning BSD Spine (Weil-Mestre Rank Peeling & MUSIC Zero Synthesis across Ranks 0-4, 2D Non-Commuting Holonomy, Rank-4 Strong BSD & Tamagawa-Cleared p-Adic Regulators, 2D Visibility Conservation), Non-Abelian Depth-3 Cubic Chabauty, & Pure Lean 4 Core Formalization.",
   "type": "module",
   "main": "verify_runner.mjs",
   "scripts": {
     "test": "node --test util_bsd_core.test.mjs && node verify_runner.mjs",
     "test:unit": "node --test util_bsd_core.test.mjs",
     "verify": "node verify_runner.mjs",
-    "verify:fast": "node campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs && node campaign_29_superobserver_4face_hypergeom_closure.mjs && node campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs && node campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs",
+    "verify:fast": "node campaign_28_reframed_allk_multiprime_sha_and_lll_collapse.mjs && node campaign_29_superobserver_4face_hypergeom_closure.mjs && node campaign_30_analytic_l1_cutoff_and_single_seam_bsd_closure.mjs && node campaign_31_orthogonal_sidestep_bockstein_parity_and_shadow_nogo.mjs && node campaign_32_global_symmetry_breaker_and_adelic_bsd_closure.mjs && node campaign_33_padic_strong_bsd_linvariant_and_algebraicity_closure.mjs && node campaign_34_nonabelian_cubic_chabauty_and_genus2_visibility.mjs && node campaign_35_allr_problem_spanning_bsd_spine.mjs",
     "receipt": "node verify_runner.mjs --write-receipt",
     "sandbox": "node sandbox_harness.mjs"
   },
@@ -25,6 +25,14 @@
   ],
   "author": "macxman",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MacxMan/bsd-foundry.git"
+  },
+  "homepage": "https://github.com/MacxMan/bsd-foundry#readme",
+  "bugs": {
+    "url": "https://github.com/MacxMan/bsd-foundry/issues"
+  },
   "engines": {
     "node": ">=18.0.0"
   }

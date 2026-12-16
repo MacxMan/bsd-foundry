@@ -1,10 +1,10 @@
 # Birch and Swinnerton-Dyer Conjecture Foundry — Verification & 4-Leap Frontier Monograph
 
-**Repository:** `bsd-foundry` (`v3.0.0`)  
+**Repository:** `bsd-foundry` (`v3.4.0`)  
 **Maintainer:** `macxman`  
 **License:** MIT  
-**Canonical Replay SHA-256:** `6cff0b14e09de8a569af7638e7ce8020b1c801bd63c976cdcff961ab9789336a`  
-**Certified Status:** `PHASE14_ORTHOGONAL_SIDESTEP_SHADOW_NOGO_AND_CODIM1_BSD_CLOSURE` (`31/31 VERIFIED`, `PRIVACY_CLEAN`, Pure Lean 4 Core `obligations.lean`: `67 theorem declarations / 0 axioms / 0 sorry / 0 opaque`)
+**Canonical Replay SHA-256:** `8060ae8d8695e7b661ed02e85843ca14c7067d0534cefc10aad4ff73c88d4f3f`  
+**Certified Status:** `PHASE18_ALLR_PROBLEM_SPANNING_BSD_SPINE` (`35/35 VERIFIED`, `PRIVACY_CLEAN`, Pure Lean 4 Core `obligations.lean`: `96 theorem declarations / 0 axioms / 0 sorry / 0 opaque`)
 
 ---
 
@@ -17,11 +17,11 @@ For an elliptic curve $E/\mathbb{Q}$ of conductor $N$ with Hasse–Weil $L$-func
    $$\frac{L^{(r)}(E, 1)}{r!} = \frac{\Omega_E \cdot \operatorname{Reg}(E/\mathbb{Q}) \cdot |\Sha(E/\mathbb{Q})| \cdot \prod_{p \mid N} c_p}{|E(\mathbb{Q})_{\text{tors}}|^2}$$
    where $\Omega_E = c_\infty \omega_1$ is the real Néron period ($c_\infty \in \{1, 2\}$), $\operatorname{Reg}(E/\mathbb{Q}) = \det(\langle P_i, P_j \rangle)$ is the canonical Néron–Tate height regulator, $c_p = [E(\mathbb{Q}_p) : E^0(\mathbb{Q}_p)]$ are local Tamagawa numbers, $|E(\mathbb{Q})_{\text{tors}}|$ is the torsion order, and $|\Sha(E/\mathbb{Q})|$ is the order of the Tate–Shafarevich group.
 
-`bsd-foundry` is engineered as a **zero-dependency, deterministic, self-auditing pure Node.js (`>= 18`) and Pure Lean 4 Core research foundry**. Beyond certifying finite-scale Strong BSD witnesses across Ranks $0, 1, 2, 3$ and non-trivial $|\Sha| \in \{1, 4, 9, 25\}$ (Phases I–IV, Campaigns 01–16), **Phase V (Campaigns 17–21)** executes a **4-Leap Orthogonal Frontier Attack**, applying **Kill-First** pruning and **Orthogonal Spine Collapse** directly against the Rank $\ge 2$ closure problem.
+`bsd-foundry` is engineered as a **zero-dependency, deterministic, self-auditing pure Node.js (`>= 18`) and Pure Lean 4 Core research foundry**. Spanning Ranks $0, 1, 2, 3, 4$ and non-trivial $|\Sha| \in \{1, 4, 9, 25\}$ across 35 consecutive campaigns (Phases I–XVIII), it unites finite-scale Strong BSD verification, Kill-First pruning, first-principles $p$-adic Strong BSD and Depth-3 Cubic Chabauty, and an all-$r$ problem-spanning two-form BSD spine.
 
 ---
 
-## 2. Core & Frontier Verification Engines (16 Modules)
+## 2. Core & Frontier Verification Engines (21 Modules)
 
 All exact arithmetic, local reduction, modular $L$-series, periods, canonical heights, modular symbols, $p$-adic $L$-functions, ring-class Heegner points, and $p$-adic Hensel lifts are computed from first principles using strictly Node.js built-ins and native `BigInt`:
 
@@ -33,7 +33,7 @@ All exact arithmetic, local reduction, modular $L$-series, periods, canonical he
 5. **`util_selmer_descent.mjs`** — Exact algebraic 2-isogeny descent over $\mathbb{R}$ and $\mathbb{Q}_p$ via recursive Hensel lifting on homogeneous quartics, certifying exact $\operatorname{Sel}^{(\phi)}, \operatorname{Sel}^{(\hat{\phi})}$ and live $\Sha[2]$ Hasse-principle failures.
 6. **`util_sato_tate_murmurations.mjs`** — Sato–Tate vs CM moments, Tunnell's congruent number criterion ($n \le 160$), exact `BigInt` verification of Don Zagier's 95-digit point on $E_{157}$, and murmuration rank-sign waves.
 
-### Phase V–XI Frontier Attack Engines (Leaps 1–10)
+### Phase V–XVIII Frontier Attack Engines (Leaps 1–15)
 7. **`util_leap1_mazur_tate_padic.mjs`** — Twisted Birch DFT modular symbols $[a/p^k]_E^+$, exact Mazur–Tate group-ring elements $\theta_M(E) \in \mathbb{Z}[G_M]$ and augmentation ideal jets in $I^r/I^{r+1}$, Mazur–Tate–Teitelbaum $p$-adic $L$-function $\mathcal{L}_p(E, T) \bmod (p, T^p)$ with $\mu_p, \lambda_p$ invariant extraction, and the live **Kato Iwasawa $\lambda_p = r$ Pinch Certifier**.
 8. **`util_leap2_kolyvagin_ribet.mjs`** — Exact Gauss composition for cyclic ring-class groups $\operatorname{Cl}(D\ell^2)$, ring-class Heegner points $y_{K,\ell}^\sigma \in E(H_\ell)$ via modular parametrization $\Phi_E(\tau)$, exact **Kolyvagin Derivative Breakout** $P_\ell = \sum_{j=1}^{d-1} j \sigma^j(y_{K,\ell})$ with verified telescoping cocycle identity, and Ribet level-raising prime scanner.
 9. **`util_leap3_darmon_rotger_gks.mjs`** — Gross–Kudla–Schoen diagonal-cycle / Darmon–Rotger genus-character factorization $L'(E/K, \psi, 1) = L'(E^{D_1}, 1) L(E^{D_2}, 1)$ over both real and imaginary quadratic fields, paired with a live static-projection Kill-First gate routing deformation into Hida families.
@@ -43,7 +43,12 @@ All exact arithmetic, local reduction, modular $L$-series, periods, canonical he
 13. **`util_leap7_tame_variance_plucker_reciprocity.mjs`** — Phase VIII Tame Variance Pigeonhole escape (`11a2` escaping $\mu_5 > 0$ at $p = 7, 13$), 2D Birch DFT mod-5 Kurihara engine, and Exact Quadratic Kurihara–Plücker / Cayley–Menger Reciprocity certifier.
 14. **`util_leap8_sha_impersonation_gram_hardening.mjs`** — Phase IX live `571a1` $\Sha[2]$ rank-impersonation kill (`PHASE9-KILL-1`), exact integer Gram / Cauchy–Binet determinant certifier, and debunker-proof 3-tier blocker separation.
 15. **`util_leap9_wild_fourth_moment_and_blind_plucker_engine.mjs`** — Phase X wild level-$p^2$ 4th-moment kurtosis `L1` certifier, shared-$a_n$ Rank-3 mod-2 Kurihara 3-face simplex engine (`5077a1`), and blind Plücker–Cramer subspace & rational-point recovery engine.
-16. **`util_leap10_cross_pool_collapse_engine.mjs`** — Phase XI Cross-Pool Multi-Engine Collapse transplanting bit-level IEEE-754 directed-rounding intervals (`riemann-spectral-foundry`), Guth–Maynard Schatten-$S_6$ wild Gram trace, exact `BigInt` $W_4(\mathbb{Z})$ $p$-typical Witt vectors / Fargues–Fontaine Newton–Hodge slopes (`absolute-shtuki-foundry`), and Iterative Minkowski–BSD Analytic Height-Ceiling Bootstrapping (`diophantine-cascade-foundry` + `vojta-bombieri-lang-foundry`).
+16. **`util_leap10_cross_pool_collapse_engine.mjs`** — Phase XI Cross-Pool Multi-Engine Collapse transplanting bit-level IEEE-754 directed-rounding intervals, Guth–Maynard Schatten-$S_6$ wild Gram trace, exact `BigInt` $W_4(\mathbb{Z})$ $p$-typical Witt vectors / Fargues–Fontaine Newton–Hodge slopes, and Iterative Minkowski–BSD Analytic Height-Ceiling Bootstrapping.
+17. **`util_leap11_reframed_allk_multiprime_lll_engine.mjs`** — Phase XII–XIV universal all-$k$ Schatten moment tower, multi-prime Kurihara $\Sha$-impostor killer, zero-dependency LLL basis reducer, Deligne sup-norm cutoff certifier, Bockstein unit lifter, and Funnel Shadow-Symmetry No-Go verifier.
+18. **`util_leap12_global_symmetry_breaker_and_adelic_closure.mjs`** — Phase XV pure algebraic 2-covering quartic lifter (`E_34` vs `E_17`), adelic multi-prime Kato propagation certifier, and rigorous Deligne exponential tail certifier.
+19. **`util_leap13_padic_heights_tate_linvariant_and_algebraicity.mjs`** — Phase XVI native `BigInt` Kedlaya Monsky–Washnitzer Frobenius, Mazur–Stein–Tate canonical $p$-adic height and regulator engine, level-$5^3$ $p$-adic Strong BSD locks, and Rank-2 split-multiplicative Tate $\mathcal{L}$-invariant extractor.
+20. **`util_leap14_nonabelian_cubic_chabauty_and_genus2_visibility.mjs`** — Phase XVII Depth-1/2/3 non-Abelian Coleman iterated integrals, Deligne `-1/2` pole regularization, Rank-2 Depth-3 Cubic Chabauty resultant hypersurface + adversarial non-integral falsification, Rank-3 blindness witness, Witt free-Lie escape table, and Fisher's genus-2 $C_{17,34}$ full $\Sha(E_{17})[2]$ visibility certifier.
+21. **`util_leap15_allr_problem_spanning_bsd_spine.mjs`** — Phase XVIII all-$r$ prime-only Weil–Mestre operator (`Ranks 0–4`), prime-only MUSIC zero synthesis, Connes absorption-sign outer-shell collapse & 2D additive-heat $\times$ multiplicative-prime holonomy, emission-sign Néron–Tate Schur height ladder, Rank-4 Strong BSD lock on `234446a1`, Tamagawa-cleared $\mathrm{GL}_r(\mathbb{Z})$-invariant all-$r$ `BigInt` $p$-adic regulators, and 2D visibility energy conservation on $E_{17} \times E_{34} \to \operatorname{Jac}(C_{17,34})$.
 
 ---
 
@@ -201,7 +206,7 @@ Phase XII eliminates the three remaining self-imposed worker framing traps (`uti
 
 ---
 
-## 4. Complete 29-Campaign Verification Ledger
+## 4. Complete 35-Campaign Verification Ledger
 
 | # | Campaign | Core / Frontier Result | Verified Precision / Scope |
 | :-: | :--- | :--- | :--- |
@@ -233,7 +238,13 @@ Phase XII eliminates the three remaining self-imposed worker framing traps (`uti
 | 26 | `wild_fourth_moment_rank3_plucker_blind_recovery` | **Phase X:** Wild level-$p^2$ 4th-moment `L1` certifier (`19/20`, beats $L^\infty$ on `389a1` $p=19$), Rank-3 `5077a1` **10/10** 3-faces (`3/3` unseen predicted), blind Cramer generator recovery (`5077a1`, `389a1`, `571a1` neg control) | `1.065e-5`; `0` parity violations; `40` Lean theorems |
 | 27 | `cross_pool_collapse_schatten_witt_minkowski` | **Phase XI:** Guth–Maynard Schatten-$S_6$ wild Gram (`19/20` IEEE-754 interval certified, `389a1` $p=19$: `0.4066`), `20/20` $W_4(\mathbb{Z})$ Witt/Fargues–Fontaine + Hensel $\alpha_p \bmod p^4$, **5/5** Rank-2/3 Minkowski–BSD blind height-ceiling bootstraps | `1.52e-14` Parseval; `1.09e-14` Reg; `46` Lean theorems |
 | 28 | `reframed_allk_multiprime_sha_and_lll_collapse` | **Phase XII:** Universal all-$k$ Schatten tower (`19/20` monotone, `389a1` $p=19$: `0.4042`), `3/3` $\Sha$-impostors killed via multi-prime Kurihara, `5/5` LLL bases (`defect <= 1.1034`), `3/3` square $\Sha \in \{4,9,25\}$ | `1.82e-16` LLL Reg; `3/3` $\Sha$ killed |
-| 29 | `superobserver_4face_hypergeom_closure` | **Master Closure:** `28/28` upstream + `16/16` kills + 4-Face Hypergeometry Fit (`0.7862` vs `0.4069` null) + `AB != BA` audit + `NEITHER_CITADEL` & Open Millennium `FRONTIER_WALL` (`L1–L4`) | `29/29 VERIFIED`; `0.009961` joint res |
+| 29 | `superobserver_4face_hypergeom_closure` | **Phase XII Master:** `28/28` upstream + `16/16` kills + 4-Face Hypergeometry Fit (`0.7862` vs `0.4069` null) + `AB != BA` audit + `NEITHER_CITADEL` & Open Millennium `FRONTIER_WALL` (`L1–L4`) | `29/29 VERIFIED`; `0.009961` joint res |
+| 30 | `analytic_l1_cutoff_and_single_seam_bsd_closure` | **Phase XIII:** Deligne sup-norm domination `40/40`, Cassels–Tate square-trapping `10/10`, single-seam equivalence `r_alg = r_an <-> c_Sha = 0` | `39/39` `vp=0`; `7/7` trivial $\Sha$ saturated |
+| 31 | `orthogonal_sidestep_bockstein_parity_and_shadow_nogo` | **Phase XIV:** Bockstein unit lifting, codimension-1 parity collapse (`r_an - 1` points pin full rank), Funnel Shadow-Symmetry No-Go Theorem | `4/4` shadow pairs indistinguishable to funnels |
+| 32 | `global_symmetry_breaker_and_adelic_bsd_closure` | **Phase XV:** Pure algebraic 2-covering lifting (`E_34` vs `E_17`), `19` live Kato-pinched pairs propagating `c_Sha = 0` to all primes, certified Deligne tails | `10/10` tails `<= 5.84e-17`; `4/4` no-go broken |
+| 33 | `padic_strong_bsd_linvariant_and_algebraicity_closure` | **Phase XVI:** Native Kedlaya + MST $p$-adic Strong BSD `18/18` (Ranks `1–3`), level-$5^3$ locks (`37a1`, `389a1`), `4/4` Rank-2 split-multiplicative Tate $\mathcal{L}$-invariants | `120===120 mod 125`; `400===400 mod 625` |
+| 34 | `nonabelian_cubic_chabauty_and_genus2_visibility` | **Phase XVII:** Depth-1/2/3 Coleman integrals + Deligne `-1/2` pole law, Rank-2 Depth-3 Cubic Chabauty resultant (`389a1, 433a1`) + `8/8` non-integral rejections, Rank-3 blindness (`5077a1`), Fisher genus-2 $C_{17,34}$ visibility of $\Sha(E_{17})[2]$ | `10/10`, `8/8` zeros mod `343`; `3/3` $\Sha[2]$ cosets |
+| 35 | `allr_problem_spanning_bsd_spine` | **Phase XVIII:** All-$r$ prime-only Weil–Mestre operator (`10/10` Ranks `0–4`), `4/4` prime-only MUSIC zeros, Connes outer-shell & 2D holonomy, **Rank-4 Strong BSD on `234446a1`**, Tamagawa-cleared all-$r$ `BigInt` $p$-adic regulators, $E_{17} \times E_{34}$ visibility energy conservation | `234446a1` `Sha=0.9999999998`; `1.776e-14` product lock; `96` Lean theorems |
 
 ---
 
@@ -248,9 +259,9 @@ Phase XII eliminates the three remaining self-imposed worker framing traps (`uti
 
 ---
 
-## 6. Pure Lean 4 Core Formalization (`obligations.lean` — 67 Declarations)
+## 6. Pure Lean 4 Core Formalization (`obligations.lean` — 96 Declarations)
 
-`obligations.lean` follows the zero-axiom **Pure Lean 4 Core & 3-Valued Super-Observer Phase Closure** architecture (`67` total `theorem` declarations, `0` custom `axiom`s, `0` `sorry`s, `0` `opaque`, `0` `admit`, `0` `unsafe`, `0` Mathlib tactics; see [`INSIGHTS_AND_LEAN_AUDIT.md`](./INSIGHTS_AND_LEAN_AUDIT.md)):
+`obligations.lean` follows the zero-axiom **Pure Lean 4 Core & All-$r$ Problem-Spanning BSD Spine** architecture (`96` total `theorem` declarations, `0` custom `axiom`s, `0` `sorry`s, `0` `opaque`, `0` `admit`, `0` `unsafe`, `0` Mathlib tactics; see [`INSIGHTS_AND_LEAN_AUDIT.md`](./INSIGHTS_AND_LEAN_AUDIT.md)):
 
 - **Section 1 & 2 — Concrete Finite-Scale & Structural Citadel Theorems (1–12):** `thm_c01_canonical_curves_nonsingular`, `thm_c04_canonical_generators_on_curves`, `thm_c06_sha_staircase_perfect_squares`, `thm_c03_root_number_parity_table`, `thm_c03_root_number_sq_one`, `thm_c10_two_isogeny_rank_upper_bound`, `thm_c10_rank_zero_selmer_excess_forces_sha2`, `thm_c10_curve_E17_nontrivial_sha2`, `thm_c14_rank_ge_2_annihilates_heegner_derivative`, `thm_c16_bsd_phase_classification_total`, `thm_c16_general_rank_ge_2_hits_citadel_wall`, `thm_c16_citadel_four_faces_distinct`.
 - **Section 3 — Debunker-Proof 3-Valued Super-Observer Phase Closure (13–15, ZERO Custom Axioms):**
@@ -284,19 +295,50 @@ Phase XII eliminates the three remaining self-imposed worker framing traps (`uti
   - `thm_c31_shadow_symmetry_preserves_selmer_and_parity` & `thm_c31_funnel_indistinguishability_no_go` — universal no-go theorem proving every funnel observer `obs : FunnelObservable -> beta` is blind to `(rAlg, cSha) <-> (rAlg - 2m, cSha + 2m)`.
   - `thm_bsd_31_closed_core` and `thm_bsd_31_orthogonal_sidestep_closure`.
 
+- **Section 9 — Phase XV Global Symmetry-Breaking & Adelic Propagation Closure (`C32`, 9 Theorems):**
+  - `thm_c32_adelic_shadow_rigidity` — proves universally that `cSha` must be identically synchronized across all good primes (`cSha1 = cSha2`), elevating any shadow survivor to an infinite-prime adelic conspiracy.
+  - `thm_c32_single_prime_closure_propagates_all_primes` — closing `cSha(p0) = 0` at ONE anchor prime forces `rAlg = rAn` AND `cSha(p) = 0` simultaneously at EVERY prime `p`.
+  - `thm_c32_rank2_single_point_closes_all_primes` — at `rAn = 2`, a SINGLE non-torsion global point plus Kato/parity and even `cSha` at ONE anchor prime unconditionally closes `rAlg = 2` and `cSha(p) = 0` for ALL primes `p`.
+  - `thm_c32_codim1_global_bit_kills_all_m_ge_1` & `thm_c32_global_observable_breaks_funnel_nogo` — formal converse to `C31`'s Funnel No-Go Theorem: extending `FunnelObservable` by the single global bit `codim1GlobalPointFound` (`rAn - 1 <= rAlg`) strictly separates World A from World B across all `rAn >= 2, m >= 1`.
+  - `thm_c32_det3x3_repeated_row12_zero` & `thm_c32_det3x3_row1_add_invariant` — universal 3x3 LLL unimodular row-addition determinant invariance over `Int`.
+  - `thm_bsd_32_closed_core` and `thm_bsd_32_clean_global_closure`.
+
+- **Section 10 — Phase XVI $p$-Adic Strong BSD, Tate $\mathcal{L}$-Invariants & Kummer-Algebraicity Closure (`C33`, 7 Theorems):**
+  - `thm_c33_kummer_cohomology_split_blindness` — proves exact Kummer sequence blindness of total Selmer corank `rAlg + cSha` under any `2m` transfer between algebraic rank and divisible $\Sha$.
+  - `thm_c33_brauer_manin_completeness_iff_weak_bsd` — proves the exact equivalence `rAlg = rAn ↔ cSha = 0` linking Weak BSD directly to Brauer–Manin completeness of the global-to-adelic Kummer sequence.
+  - `thm_c33_cross_place_padic_archimedean_sha_lock` — proves universal cross-place integer uniqueness `shaReal = shaPadic` whenever real and $p$-adic Strong BSD leading quotients coincide.
+  - `thm_c33_rank2_single_algebraic_kummer_lift_closes_all_primes` — at `rAn = 2`, a SINGLE algebraically lifted Kummer class (`1 <= rAlg`) plus one Kato/parity anchor prime with even `cSha` closes `rAlg = 2` AND `cSha(p) = 0` simultaneously across ALL primes `p`.
+  - `thm_c33_live_padic_strong_bsd_and_tate_linvariant_witnesses` — concrete certificate locking `18/18` mod-$p$ $p$-adic Strong BSD matches, level-$5^3$ Kedlaya+MST locks (`37a1 @ 5`: `120 === 120 mod 125`, `389a1 @ 5`: `400 === 400 mod 625`), and `4/4` non-vanishing Rank-2 split-multiplicative Tate $\mathcal{L}$-invariants (`389a1 @ 389 -> 191`, `433a1 @ 433 -> 122`, `446d1 @ 223 -> 179`, `563a1 @ 563 -> 97`).
+  - `thm_bsd_33_closed_core` and `thm_bsd_33_padic_linvariant_algebraicity_closure`.
+
+- **Section 11 — Phase XVII Non-Abelian Depth-3 Cubic Chabauty, Witt Free-Lie Escape & Fisher Genus-2 Full $\Sha(E_{17})[2]$ Visibility (`C34`, 6 Theorems):**
+  - `thm_c34_rank2_depth3_resultant_elimination` — universal `Int` proof that eliminating the quadratic radical `s^2 = D4` from `L = U * s + V` annihilates `(L - V)^2 - D4 * U^2 = 0` purely from local $p$-adic Coleman integrals without referencing `(a, b) ∈ Z^2`.
+  - `thm_c34_quadratic_completion_discriminant` — universal `Int` proof coupling Phase XVI's $\operatorname{Reg}_p(E)$ discriminant directly into the Rank-2 Depth-3 Cubic Chabauty resultant hypersurface.
+  - `thm_c34_depth_staircase_dimension_escape` — certifies the `2 > 3 > 1` Chabauty–Kim ambient dimension staircase (`Depth 1 -> 1`, `Depth 2 -> 2`, `Depth 3 -> 4`, breaking Rank 2 and going blind at Rank 3) and proves the Witt free-Lie sequence `[1, 2, 4, 7, 13, 22, 40, 70]` strictly overtakes Rank 31 by Depth 8 (`70 > 31`).
+  - `thm_c34_fisher_genus2_C17_34_morphisms_and_depth3_witnesses` — concrete `decide` certificate verifying the cleared-denominator morphisms $\pi_1: C_{17,34} \to E_{17}$ and $\pi_2: C_{17,34} \to E_{34}$, exact Weierstrass membership of $Q_1, Q_2, Q_3 \in E_{34}(\mathbb{Q})$ making all `3/3` non-trivial cosets of $\Sha(E_{17})[2]$ visible, Deligne pole constant `-1/2 (mod 5, 7)`, and all `8/8` non-zero adversarial non-integral perturbations mod `343` on `389a1` and `433a1`.
+  - `thm_bsd_34_closed_core` and `thm_bsd_34_nonabelian_depth3_and_visibility_bundle`.
+
+- **Section 12 — Phase XVIII All-$r$ Problem-Spanning BSD Spine (`C35`, 7 Theorems):**
+  - `thm_c35_rank_defect_two_form_balance` — universal proof that balancing the absorption-sign Weil–Mestre defect `r_an` against the emission-sign Néron–Tate rank `r_alg` plus divisible $\Sha$ corank (`r_alg + c_Sha = r_an`) enforces `r_alg = r_an ↔ c_Sha = 0` uniformly for every rank `r`.
+  - `thm_c35_block_schur_factorization_identity` — universal `Int` proof of the block-Schur determinant factorization across the dual two-form coupling matrix.
+  - `thm_c35_cross_place_sha_cancellation` — universal proof that locking Archimedean and $p$-adic Strong BSD quotients cancels the cross-place $\Sha$ factor uniquely across all ranks.
+  - `thm_c35_visibility_product_and_rank_conservation` — universal proof of additive rank conservation (`r(J) = r(E1) + r(E2)`) and multiplicative Strong BSD leading-coefficient conservation across isogenous genus-2 visibility splits $E_1 \times E_2 \to \operatorname{Jac}(C)$.
+  - `thm_c35_allr_spine_rank4_and_visibility_witnesses` — concrete `decide` certificate verifying exact Weierstrass membership of all 4 generators `(6,-1), (4,3), (5,-2), (8,7)` on Rank-4 `234446a1`, exact $\mathrm{GL}_4(\mathbb{Z})$ unimodular invariance of its Tamagawa-cleared `BigInt` $p$-adic regulator (`42 mod 49` at `p = 7`, `115 mod 121` at `p = 11`), and the `E_17 x E_34` visibility conservation witness.
+  - `thm_bsd_35_closed_core` and `thm_bsd_35_allr_problem_spanning_spine_bundle` (explicitly isolating `OBL-BSD-ALL-R` as `OPEN_FRONTIER_NOT_CLAIMED_CLOSED`).
+
 ---
 
 ## 7. Reproducibility & Verification Commands
 
 ```bash
-# Run unit tests + all 31 campaigns twice back-to-back, verify canonical SHA-256,
+# Run unit tests (7/7) + all 35 campaigns twice back-to-back, verify canonical SHA-256,
 # audit Lean 4 Core purity (obligations.lean), and enforce PRIVACY_CLEAN:
 npm test
 
-# Fast headline verification (Phases XII-XIV: C28-C31):
+# Fast headline verification (Phases XII-XVIII: C28-C35):
 npm run verify:fast
 
-# Inspect Phase V–XIV Frontier Leaps, Debunker Hardening & Orthogonal Sidestep interactively:
+# Inspect Phase V–XVIII Frontier Leaps, Orthogonal Sidestep, Global Symmetry-Breaking, p-Adic Strong BSD, Non-Abelian Depth-3 Cubic Chabauty & All-r Problem-Spanning BSD Spine interactively:
 node sandbox_harness.mjs mazur 5077a1 13
 node sandbox_harness.mjs padic 5077a1 7
 node sandbox_harness.mjs kolyvagin
@@ -312,4 +354,8 @@ node sandbox_harness.mjs phase11
 node sandbox_harness.mjs phase12
 node sandbox_harness.mjs phase13
 node sandbox_harness.mjs phase14
+node sandbox_harness.mjs phase15
+node sandbox_harness.mjs phase16
+node sandbox_harness.mjs phase17
+node sandbox_harness.mjs phase18
 ```

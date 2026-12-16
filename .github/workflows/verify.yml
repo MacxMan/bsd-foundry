@@ -9,6 +9,7 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       matrix:
         node-version: [18, 20, 22]
@@ -47,22 +48,26 @@ jobs:
             console.log("LEAN_PURE_CORE_AUDIT_OK");
           '
 
-      - name: Run unit tests, 31-campaign deterministic verification suite, and OPSEC audit
+      - name: Run unit tests, 35-campaign deterministic verification suite, and OPSEC audit
         run: npm test
 
-      - name: Verify canonical RECEIPT.json SHA-256 matches live run
+      - name: Verify canonical RECEIPT.json SHA-256 and MANIFEST.json lock match live run
         run: |
           node -e '
             const fs = require("node:fs");
             const { execFileSync } = require("node:child_process");
             const before = JSON.parse(fs.readFileSync("RECEIPT.json", "utf8"));
+            const manifest = JSON.parse(fs.readFileSync("MANIFEST.json", "utf8"));
             execFileSync("node", ["verify_runner.mjs", "--write-receipt", "--quiet"]);
             const after = JSON.parse(fs.readFileSync("RECEIPT.json", "utf8"));
             if (before.canonicalPayloadSha256 !== after.canonicalPayloadSha256) {
               throw new Error("Canonical SHA-256 drift detected between committed RECEIPT.json and live run");
             }
-            if (after.verdict !== "VERIFIED_31_OF_31" || after.privacyGate !== "PRIVACY_CLEAN") {
-              throw new Error("Verification or OPSEC gate failed");
+            if (manifest.canonicalPayloadSha256 !== after.canonicalPayloadSha256) {
+              throw new Error("MANIFEST.json canonicalPayloadSha256 does not match live RECEIPT.json");
             }
-            console.log("CI RECEIPT MATCH:", after.canonicalPayloadSha256);
+            if (after.verdict !== "VERIFIED_35_OF_35" || after.privacyGate !== "PRIVACY_CLEAN" || !after.leanCoreAudit.clean) {
+              throw new Error("Verification, Lean Core, or OPSEC gate failed");
+            }
+            console.log("CI RECEIPT & MANIFEST MATCH:", after.canonicalPayloadSha256);
           '

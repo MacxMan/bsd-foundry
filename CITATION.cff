@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this verification foundry, please cite it as below."
-title: "BSD Verification & Frontier Attack Foundry: Deterministic Strong BSD Across Ranks 0-3, Deligne Sup-Norm Cutoff, Codimension-1 Parity Collapse, & Funnel Shadow-Symmetry No-Go"
-version: "3.0.0"
-date-released: "2026-12-15"
+title: "BSD Verification & Frontier Research Foundry: All-r Problem-Spanning BSD Spine (Ranks 0-4), Non-Abelian Depth-3 Cubic Chabauty, 2D Visibility Conservation, & Pure Lean 4 Core"
+version: "3.4.0"
+date-released: "2026-12-16"
 license: "MIT"
 authors:
   - alias: "macxman"
